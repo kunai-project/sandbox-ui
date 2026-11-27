@@ -2,12 +2,14 @@
 defineProps<{
   /** draws the logo stroke on mount (home hero) */
   animated?: boolean
+  /** draws and erases the stroke in a loop (loading states) */
+  loading?: boolean
 }>()
 </script>
 
 <template>
   <svg
-    :class="{ 'kunai-animated': animated }"
+    :class="{ 'kunai-animated': animated, 'kunai-loading': loading }"
     viewBox="0 0 6.3499999 6.35"
     xmlns="http://www.w3.org/2000/svg"
     xmlns:svg="http://www.w3.org/2000/svg"
@@ -38,13 +40,30 @@ defineProps<{
   stroke-dashoffset: 1;
   animation: kunai-draw 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.2s forwards;
 }
+.kunai-loading .kunai-stroke {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: kunai-loop 1.8s ease-in-out infinite;
+}
+@keyframes kunai-loop {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  50% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -1;
+  }
+}
 @keyframes kunai-draw {
   to {
     stroke-dashoffset: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .kunai-animated .kunai-stroke {
+  .kunai-animated .kunai-stroke,
+  .kunai-loading .kunai-stroke {
     animation: none;
     stroke-dashoffset: 0;
   }

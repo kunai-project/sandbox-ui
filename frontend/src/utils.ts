@@ -1,4 +1,5 @@
 import { api, apiRequest, fetchAPI, type Analysis, type AnalysesSearchResult } from './api'
+import { config } from './config'
 
 export async function lastAnalysisByHash(hash: string | null): Promise<Analysis | null> {
   if (!hash) return null
@@ -44,4 +45,11 @@ export function timeAgo(timestamp: string): string {
   if (seconds < 3600) return `${Math.floor(seconds / 60)} min ago`
   if (seconds < 86400) return `${Math.floor(seconds / 3600)} h ago`
   return `${Math.floor(seconds / 86400)} d ago`
+}
+
+/** Waits config.devLoadingDelayMs on the Vite dev server only, so loading states can be reviewed. */
+export async function devLoadingDelay(): Promise<void> {
+  if (import.meta.env.DEV && config.devLoadingDelayMs > 0) {
+    await new Promise((resolve) => setTimeout(resolve, config.devLoadingDelayMs))
+  }
 }

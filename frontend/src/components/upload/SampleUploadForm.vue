@@ -22,12 +22,18 @@ largeIconSheet.replaceSync(`
   .upload-icon .icon { width: 38px; height: 38px; }
 `)
 
-onMounted(async () => {
-  await customElements.whenDefined('vt-upload')
+// vt-upload resets its stylesheets when it re-renders (e.g. after a file is added),
+// so the sheet is applied again after each change
+function applyLargeIcon() {
   const root = uploadField.value?.shadowRoot
   if (root && !root.adoptedStyleSheets.includes(largeIconSheet)) {
     root.adoptedStyleSheets = [...root.adoptedStyleSheets, largeIconSheet]
   }
+}
+
+onMounted(async () => {
+  await customElements.whenDefined('vt-upload')
+  applyLargeIcon()
 })
 
 async function sha512(file: File): Promise<string> {
@@ -40,6 +46,7 @@ async function sha512(file: File): Promise<string> {
 
 // vt-upload sends vt-change with the current files (single file mode)
 async function handleFileChange(event: Event) {
+  requestAnimationFrame(applyLargeIcon)
   const files = (event as CustomEvent<{ files: File[] }>).detail.files
   file.value = files[0] ?? null
   lastAnalysis.value = file.value ? await lastAnalysisByHash(await sha512(file.value)) : null
@@ -130,7 +137,8 @@ function resetForm() {
 }
 .sample-upload::part(zone) {
   min-height: 18rem;
-  padding: 3.5rem 2.5rem;
+  /* extra bottom room: the hint is pulled up inside the zone */
+  padding: 3.5rem 2.5rem 5.5rem;
   gap: 1.25rem;
   font-size: 1.0625rem;
   border-width: 2px;
@@ -140,8 +148,14 @@ function resetForm() {
   font-size: 1rem;
 }
 .sample-upload::part(hint) {
-  margin-top: 1rem;
-  font-size: 0.9375rem;
+  /* vt-upload renders the hint below the dashed zone: move it inside */
+  position: relative;
+  margin-top: -4rem;
+  margin-bottom: 2.5rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+  pointer-events: none;
 }
 .sample-upload::part(list) {
   margin-top: 1.25rem;

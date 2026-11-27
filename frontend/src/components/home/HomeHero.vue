@@ -3,7 +3,7 @@ import { config } from '@/config'
 import IconKunai from '@/components/icons/IconKunai.vue'
 import SampleUploadForm from '@/components/upload/SampleUploadForm.vue'
 
-// each letter fades in after the logo stroke is drawn (IconKunai: 0.2s + 1.6s)
+// each letter fades in while the logo stroke is being drawn
 const brand = 'Kunai Sandbox'.split('')
 </script>
 
@@ -18,7 +18,7 @@ const brand = 'Kunai Sandbox'.split('')
             v-for="(letter, index) in brand"
             :key="index"
             class="brand-letter"
-            :style="{ animationDelay: `${1.5 + index * 0.05}s` }"
+            :style="{ animationDelay: `${0.4 + index * 0.035}s` }"
             aria-hidden="true"
             >{{ letter === ' ' ? '\u00a0' : letter }}</span
           >
@@ -60,7 +60,7 @@ const brand = 'Kunai Sandbox'.split('')
   display: inline-block;
   opacity: 0;
   transform: translateY(6px);
-  animation: letter-in 0.4s ease-out forwards;
+  animation: letter-in 0.3s ease-out forwards;
 }
 @keyframes letter-in {
   to {

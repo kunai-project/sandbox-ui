@@ -3,14 +3,17 @@ import { onMounted, ref, watch } from 'vue'
 import PageView from './PageView.vue'
 import PageHeader from '@/components/layout/PageHeader.vue'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-import { faChevronLeft, faChevronRight, faListCheck, faMagnifyingGlass, faPlus } from '@fortawesome/free-solid-svg-icons'
+import { faChevronLeft, faChevronRight, faListCheck, faMagnifyingGlass, faPlus, faXmark } from '@fortawesome/free-solid-svg-icons'
 import AnalysisTable from '@/components/analysis/AnalysisTable.vue'
+import AnalysisTableSkeleton from '@/components/analysis/AnalysisTableSkeleton.vue'
 import router, { ROUTE_NAMES } from '@/router'
 import { useRoute } from 'vue-router'
 import { apiUrl, api, fetchAPI, type AnalysesSearchResult } from '@/api'
+import { devLoadingDelay } from '@/utils'
 
 const lastAnalyses = ref<AnalysesSearchResult | null>(null)
 const initDone = ref<boolean>(false)
+const loading = ref<boolean>(true)
 const pageNum = ref<number>(0)
 const pageCount = ref<number>(0)
 const noMoreData = ref<boolean>(false)
@@ -21,6 +24,16 @@ const hashRegex = /^(?:[0-9a-fA-F]{32}|[0-9a-fA-F]{40}|[0-9a-fA-F]{64}|[0-9a-fA-
 
 // Function to fetch data from the API
 async function initialize() {
+  loading.value = true
+  try {
+    await devLoadingDelay()
+    await load()
+  } finally {
+    loading.value = false
+  }
+}
+
+async function load() {
   let offset: number = 0
 
   const page = route.query.page as number | null
@@ -51,11 +64,14 @@ async function initialize() {
   )
 
   if (!asr) {
+    initDone.value = true
     return
   }
 
   if (!asr.analyses.length && offset == 0) {
+    // no match: show the empty state
     lastAnalyses.value = null
+    initDone.value = true
     return
   }
 
@@ -95,6 +111,10 @@ async function nextPage() {
   }
 }
 
+function clearSearch() {
+  router.push({ name: ROUTE_NAMES.ANALYSIS_LIST })
+}
+
 async function previousPage() {
   if (pageNum.value > 1)
     router.push({
@@ -124,11 +144,12 @@ watch(
         title="Analyses"
         description="Every sample detonated in the sandbox, with its status and Kunai trace."
       >
-        <span
-          v-if="searchTerm"
-          class="inline-flex items-center gap-2 rounded-full border border-border bg-background-soft px-3 py-1 font-mono text-sm"
-        >
-          {{ searchTerm }}
+        <span v-if="searchTerm" class="search-chip">
+          <FontAwesomeIcon :icon="faMagnifyingGlass" class="text-xs text-muted" />
+          <span class="max-w-md truncate font-mono">{{ searchTerm }}</span>
+          <button type="button" class="chip-clear" aria-label="Clear search" title="Clear search" @click="clearSearch">
+            <FontAwesomeIcon :icon="faXmark" />
+          </button>
         </span>
         <template #actions>
           <router-link
@@ -139,13 +160,29 @@ watch(
           </router-link>
         </template>
       </PageHeader>
-      <div v-if="!lastAnalyses && initDone" class="flex flex-col items-center py-24 text-center">
-        <FontAwesomeIcon :icon="faMagnifyingGlass" class="text-4xl text-muted" />
-        <p class="mt-6 text-xl font-black">No analysis found</p>
-        <p class="mt-2 text-muted">Try another hash or file name, or submit a new sample.</p>
+      <div v-if="loading" class="pb-28">
+        <AnalysisTableSkeleton :rows="12" />
       </div>
 
-      <div v-if="lastAnalyses" class="pb-28">
+      <div v-else-if="!lastAnalyses && initDone" class="flex flex-col items-center py-24 text-center">
+        <FontAwesomeIcon :icon="faMagnifyingGlass" class="text-4xl text-muted" />
+        <p class="mt-6 text-xl font-black">No analysis found</p>
+        <p v-if="searchTerm" class="mt-2 text-muted">
+          Nothing matches <code class="font-mono text-heading">{{ searchTerm }}</code>. Try another
+          hash or file name.
+        </p>
+        <p v-else class="mt-2 text-muted">No sample has been analyzed yet.</p>
+        <div class="mt-8 flex gap-3">
+          <button v-if="searchTerm" type="button" class="btn-secondary rounded-lg px-5 py-2.5" @click="clearSearch">
+            Clear search
+          </button>
+          <router-link :to="{ name: ROUTE_NAMES.HOME }" class="btn-primary rounded-lg px-5 py-2.5">
+            Submit a sample
+          </router-link>
+        </div>
+      </div>
+
+      <div v-else-if="lastAnalyses" class="pb-28">
         <AnalysisTable :analyses="lastAnalyses.analyses" />
 
         <div v-if="pageCount > 1" class="mt-8 flex items-center justify-between">
@@ -179,6 +216,29 @@ watch(
 </template>
 
 <style scoped>
+.search-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.3rem 0.4rem 0.3rem 0.9rem;
+  border-radius: 9999px;
+  border: 1px solid var(--color-border-hover);
+  background: var(--color-background-soft);
+  font-size: 0.875rem;
+}
+.chip-clear {
+  display: flex;
+  height: 1.5rem;
+  width: 1.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  color: var(--color-muted);
+}
+.chip-clear:hover {
+  background: var(--color-kblue-200);
+  color: var(--color-kblue-700);
+}
 .pager {
   display: flex;
   height: 2.5rem;
