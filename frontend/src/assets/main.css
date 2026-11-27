@@ -68,8 +68,7 @@
 
 @layer base {
 #app {
-  max-width: 1280px;
-  margin: 0 auto;
+  /* full width: pages center their own content (PageView main), the footer spans the page */
   font-weight: normal;
 }
 

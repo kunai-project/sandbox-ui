@@ -3,7 +3,6 @@ import PageView from './PageView.vue'
 import HomeHero from '@/components/home/HomeHero.vue'
 import HomeSteps from '@/components/home/HomeSteps.vue'
 import HomeRecentAnalyses from '@/components/home/HomeRecentAnalyses.vue'
-import HomeFooter from '@/components/home/HomeFooter.vue'
 </script>
 
 <template>
@@ -12,7 +11,6 @@ import HomeFooter from '@/components/home/HomeFooter.vue'
       <HomeHero />
       <HomeSteps />
       <HomeRecentAnalyses />
-      <HomeFooter />
     </template>
   </PageView>
 </template>

@@ -10,6 +10,8 @@
 
 body {
   min-height: 100vh;
+  /* full-width bands (100vw) must not add a horizontal scrollbar */
+  overflow-x: clip;
   color: var(--color-text);
   background:
     radial-gradient(1200px 600px at 50% -10%, oklch(72% 0.15 230 / 0.12), transparent 70%),

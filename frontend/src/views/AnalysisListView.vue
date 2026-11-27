@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { onMounted, ref, watch } from 'vue'
 import PageView from './PageView.vue'
+import PageHeader from '@/components/layout/PageHeader.vue'
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
+import { faListCheck, faPlus } from '@fortawesome/free-solid-svg-icons'
 import router, { ROUTE_NAMES } from '@/router'
 import { useRoute } from 'vue-router'
 import { apiUrl, api, fetchAPI, type AnalysesSearchResult } from '@/api'
@@ -131,11 +134,30 @@ watch(
 <template>
   <PageView>
     <template v-slot:content>
+      <PageHeader
+        :icon="faListCheck"
+        title="Analyses"
+        description="Every sample detonated in the sandbox, with its status and Kunai trace."
+      >
+        <span
+          v-if="searchTerm"
+          class="inline-flex items-center gap-2 rounded-full border border-border bg-background-soft px-3 py-1 font-mono text-sm"
+        >
+          {{ searchTerm }}
+        </span>
+        <template #actions>
+          <router-link
+            :to="{ name: ROUTE_NAMES.HOME }"
+            class="btn-primary inline-flex items-center gap-2 rounded-lg px-5 py-2.5"
+          >
+            <FontAwesomeIcon :icon="faPlus" /> New analysis
+          </router-link>
+        </template>
+      </PageHeader>
       <div v-if="!lastAnalyses && initDone" class="flex justify-center h-full pt-12">
         <p class="text-2xl">No result to display</p>
       </div>
-      <div v-if="lastAnalyses" class="pt-10">
-        <h1 class="mb-6 text-2xl font-bold">Analyses</h1>
+      <div v-if="lastAnalyses">
         <div class="card w-full overflow-x-auto" style="scrollbar-width: none">
           <table class="w-full">
             <thead>
