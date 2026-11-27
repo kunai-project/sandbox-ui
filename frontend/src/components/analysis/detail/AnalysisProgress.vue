@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed } from 'vue'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import {
   faCheck,
@@ -9,21 +9,11 @@ import {
   faMicrochip,
 } from '@fortawesome/free-solid-svg-icons'
 import KunaiLoader from '@/components/common/KunaiLoader.vue'
-import { AnalysisStatus, type AnalyzerStatus } from '@/api'
-import { elapsed } from '@/utils'
+import { AnalysisStatus } from '@/api'
 
 const props = defineProps<{
   status: AnalysisStatus
-  /** start of the detonation (metadata.analysis_date), known once running */
-  startedAt?: Date | null
-  analyzer?: AnalyzerStatus | null
 }>()
-
-// ticks every second for the elapsed timer
-const now = ref(new Date())
-let timer: ReturnType<typeof setInterval> | undefined
-onMounted(() => (timer = setInterval(() => (now.value = new Date()), 1000)))
-onBeforeUnmount(() => clearInterval(timer))
 
 const running = computed(() => props.status === AnalysisStatus.Running)
 
@@ -51,17 +41,6 @@ const detail = computed(() =>
       <h2 class="mt-8 text-2xl font-black">{{ headline }}</h2>
       <p class="mt-3 max-w-xl leading-relaxed text-muted">{{ detail }}</p>
 
-      <div class="mt-6 flex flex-wrap justify-center gap-3 font-mono text-sm">
-        <span v-if="running && startedAt" class="chip">
-          elapsed <strong>{{ elapsed(startedAt, now) }}</strong>
-        </span>
-        <span v-if="analyzer" class="chip">
-          sandboxes busy <strong>{{ analyzer.running }}</strong>
-        </span>
-        <span v-if="analyzer && !running" class="chip">
-          in queue <strong>{{ analyzer.queue_len }}</strong>
-        </span>
-      </div>
     </div>
 
     <!-- step tracker -->
@@ -88,17 +67,6 @@ const detail = computed(() =>
   border: 1px solid var(--color-border);
   border-radius: 1.25rem;
   background: var(--surface-card);
-}
-.chip {
-  padding: 0.3rem 0.8rem;
-  border-radius: 9999px;
-  border: 1px solid var(--color-border);
-  background: var(--surface-sunken);
-  color: var(--color-muted);
-}
-.chip strong {
-  margin-left: 0.35rem;
-  color: var(--color-heading);
 }
 .steps {
   display: grid;

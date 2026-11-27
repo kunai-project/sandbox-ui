@@ -3,6 +3,7 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import {
   faArrowUpRightFromSquare,
+  faCircleCheck,
   faCircleXmark,
   faClock,
   faDiagramProject,
@@ -27,11 +28,9 @@ import {
   api,
   apiUrl,
   fetchAPI,
-  type AnalyzerStatus,
   type Metadata,
   type Sandbox,
 } from '@/api'
-import { parseBackendDate } from '@/utils'
 
 const props = defineProps<{
   uuid: string
@@ -43,7 +42,9 @@ const init = ref(false)
 const status = ref<AnalysisStatus | null>(null)
 const metadata = ref<Metadata | null>(null)
 const sandbox = ref<Sandbox | null>(null)
-const analyzer = ref<AnalyzerStatus | null>(null)
+// shown for a few seconds when the analysis ends while the page is open
+const finishedNotice = ref<'terminated' | 'failed' | null>(null)
+let noticeTimer: ReturnType<typeof setTimeout> | undefined
 const showGraph = ref(true)
 
 const inProgress = computed(
@@ -52,9 +53,6 @@ const inProgress = computed(
 const terminated = computed(() => status.value === AnalysisStatus.Terminated)
 const stopped = computed(
   () => status.value === AnalysisStatus.Failed || status.value === AnalysisStatus.Unqueued,
-)
-const startedAt = computed(() =>
-  metadata.value?.analysis_date ? parseBackendDate(metadata.value.analysis_date) : null,
 )
 const title = computed(() => metadata.value?.submission_name || 'Analysis')
 const analyzeAgain = computed(() => ({ name: ROUTE_NAMES.ANALYZE_AGAIN, params: { uuid: props.uuid } }))
@@ -68,6 +66,7 @@ function stopPolling() {
 
 async function fetchData() {
   const pathParams = { uuid: props.uuid }
+  const wasInProgress = init.value && inProgress.value
   status.value = await fetchAPI<AnalysisStatus>(apiUrl(api.endpoints.analysisStatus, pathParams))
 
   if (!status.value) {
@@ -83,11 +82,19 @@ async function fetchData() {
     sandbox.value = await fetchAPI<Sandbox>(apiUrl(api.endpoints.analysisSandbox, pathParams))
   }
 
-  if (inProgress.value) {
-    analyzer.value = await fetchAPI<AnalyzerStatus>(apiUrl(api.endpoints.analyzerStatus))
-  } else {
+  if (!inProgress.value) {
     stopPolling()
+    if (wasInProgress) announceEnd()
   }
+}
+
+// the analysis ended under the user's eyes: back to the top, short message
+function announceEnd() {
+  finishedNotice.value = status.value === AnalysisStatus.Terminated ? 'terminated' : 'failed'
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })
+  clearTimeout(noticeTimer)
+  noticeTimer = setTimeout(() => (finishedNotice.value = null), 5000)
 }
 
 onMounted(async () => {
@@ -96,7 +103,10 @@ onMounted(async () => {
   if (status.value && inProgress.value) intervalId = setInterval(fetchData, POLL_MS)
 })
 
-onBeforeUnmount(stopPolling)
+onBeforeUnmount(() => {
+  stopPolling()
+  clearTimeout(noticeTimer)
+})
 </script>
 
 <template>
@@ -125,6 +135,17 @@ onBeforeUnmount(stopPolling)
       </div>
 
       <template v-else>
+        <Transition name="notice">
+          <div v-if="finishedNotice" class="finished-toast" :class="finishedNotice" role="status">
+            <FontAwesomeIcon :icon="finishedNotice === 'terminated' ? faCircleCheck : faCircleXmark" />
+            {{
+              finishedNotice === 'terminated'
+                ? 'Analysis finished: the report is ready.'
+                : 'The analysis ended without a report.'
+            }}
+          </div>
+        </Transition>
+
         <PageHeader :icon="faFileCode" :title="title" description="Kunai sandbox analysis report">
           <div class="flex flex-wrap items-center gap-3">
             <StatusBadge :status="status" />
@@ -155,12 +176,7 @@ onBeforeUnmount(stopPolling)
 
         <div class="space-y-8 pb-28">
           <!-- queued / running -->
-          <AnalysisProgress
-            v-if="inProgress"
-            :status="status"
-            :started-at="startedAt"
-            :analyzer="analyzer"
-          />
+          <AnalysisProgress v-if="inProgress" :status="status" />
 
           <!-- failed / not queued -->
           <section v-if="stopped" class="notice" :class="{ failed: status === AnalysisStatus.Failed }">
@@ -227,6 +243,41 @@ onBeforeUnmount(stopPolling)
 </template>
 
 <style scoped>
+.finished-toast {
+  position: fixed;
+  top: 6rem;
+  left: 50%;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1.4rem;
+  border-radius: 9999px;
+  transform: translateX(-50%);
+  font-weight: 600;
+  box-shadow: 0 16px 40px -16px oklch(0% 0 0 / 0.6);
+}
+.finished-toast.terminated {
+  border: 1px solid var(--status-ok-fg);
+  background: var(--color-background-hard);
+  color: var(--status-ok-fg);
+}
+.finished-toast.failed {
+  border: 1px solid var(--status-failed-fg);
+  background: var(--color-background-hard);
+  color: var(--status-failed-fg);
+}
+.notice-enter-active,
+.notice-leave-active {
+  transition:
+    opacity 0.35s,
+    transform 0.35s;
+}
+.notice-enter-from,
+.notice-leave-to {
+  opacity: 0;
+  transform: translate(-50%, -12px);
+}
 .uuid-chip {
   display: inline-flex;
   align-items: center;

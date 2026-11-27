@@ -6,12 +6,15 @@ import { useRouter } from 'vue-router'
 import SandboxSelect from './SandboxSelect.vue'
 import 'vitrine/upload'
 import { useTheme } from '@/composables/useTheme'
-import { api, apiRequest, fetchAPI, type Analysis } from '@/api'
+import { api, apiRequest, type Analysis } from '@/api'
 
 const sandboxListBox = ref<InstanceType<typeof SandboxSelect> | null>(null)
 
 const lastAnalysis = ref<Analysis | null>(null)
 const file = ref<File | null>(null)
+const pickSandbox = ref(false)
+const submitting = ref(false)
+const submitError = ref<string | null>(null)
 const uploadField = ref<(HTMLElement & { clear(): void }) | null>(null)
 const router = useRouter()
 
@@ -47,6 +50,7 @@ async function sha512(file: File): Promise<string> {
 
 // vt-upload sends vt-change with the current files (single file mode)
 async function handleFileChange(event: Event) {
+  submitError.value = null
   requestAnimationFrame(applyLargeIcon)
   const files = (event as CustomEvent<{ files: File[] }>).detail.files
   file.value = files[0] ?? null
@@ -77,13 +81,30 @@ async function postAnalysis() {
     }
   }
 
-  const uuid = await fetchAPI<string>(
-    apiRequest(api.endpoints.analyze, undefined, undefined, formData),
-  )
-
-  if (uuid) {
-    router.push({ name: ROUTE_NAMES.ANALYSIS, params: { uuid: uuid } })
+  submitError.value = null
+  submitting.value = true
+  try {
+    const response = await fetch(
+      apiRequest(api.endpoints.analyze, undefined, undefined, formData),
+    )
+    if (response.status === 413) {
+      submitError.value = 'This file is larger than the server accepts.'
+      return
+    }
+    const json = response.ok ? await response.json() : null
+    const uuid: string | null = json?.data ?? null
+    if (!uuid) {
+      submitError.value = json?.error
+        ? `The server refused the sample: ${json.error}`
+        : `The sample could not be submitted (HTTP ${response.status}).`
+      return
+    }
+    router.push({ name: ROUTE_NAMES.ANALYSIS, params: { uuid } })
     resetForm()
+  } catch {
+    submitError.value = 'The server could not be reached.'
+  } finally {
+    submitting.value = false
   }
 }
 
@@ -122,12 +143,27 @@ const { theme } = useTheme()
           </div>
         </div>
 
-        <div v-else class="flex flex-col gap-4 sm:flex-row sm:items-end">
-          <div class="flex-1">
+        <div v-else class="flex flex-col gap-4">
+          <!-- the default sandbox is used unless the user asks to change it -->
+          <div v-show="pickSandbox">
             <p class="mb-2 text-xs font-semibold tracking-wider text-muted uppercase">Sandbox</p>
             <SandboxSelect ref="sandboxListBox" class="w-full" />
           </div>
-          <button class="btn-primary h-11 rounded-lg px-8">Analyze</button>
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
+            <p v-if="!pickSandbox" class="flex-1 text-sm text-muted">
+              Sandbox:
+              <span class="font-semibold text-heading">{{
+                sandboxListBox?.selectedSandbox?.name ?? 'default'
+              }}</span>
+              (default) ·
+              <button type="button" class="link-button" @click="pickSandbox = true">Change</button>
+            </p>
+            <span v-else class="flex-1"></span>
+            <button class="btn-primary h-11 rounded-lg px-8" :disabled="submitting">
+              {{ submitting ? 'Sending…' : 'Analyze' }}
+            </button>
+          </div>
+          <p v-if="submitError" class="submit-error" role="alert">{{ submitError }}</p>
         </div>
       </template>
     </form>
@@ -166,6 +202,21 @@ const { theme } = useTheme()
 }
 .sample-upload::part(file) {
   padding: 1rem 1.25rem;
+}
+.link-button {
+  font-weight: 600;
+  color: var(--color-kblue-50);
+}
+.link-button:hover {
+  text-decoration: underline;
+}
+.submit-error {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--status-failed-fg);
+  border-radius: 0.75rem;
+  background: var(--status-failed-bg);
+  color: var(--status-failed-fg);
+  font-size: 0.875rem;
 }
 .upload-panel {
   padding: 2.5rem;
