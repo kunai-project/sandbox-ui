@@ -5,7 +5,7 @@ import NavBar from '@/components/NavBar.vue'
 <template>
   <NavBar />
 
-  <div class="pt-14 h-[calc(100vh-12rem)]">
+  <main class="mx-auto min-h-[calc(100vh-4rem)] max-w-7xl px-6 pt-16">
     <slot name="content"></slot>
-  </div>
+  </main>
 </template>

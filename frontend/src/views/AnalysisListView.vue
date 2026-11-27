@@ -134,29 +134,30 @@ watch(
       <div v-if="!lastAnalyses && initDone" class="flex justify-center h-full pt-12">
         <p class="text-2xl">No result to display</p>
       </div>
-      <div v-if="lastAnalyses" class="flex justify-center pt-12 px-6">
-        <div class="flex-col items-center w-full overflow-x-auto" style="scrollbar-width: none">
+      <div v-if="lastAnalyses" class="pt-10">
+        <h1 class="mb-6 text-2xl font-bold">Analyses</h1>
+        <div class="card w-full overflow-x-auto" style="scrollbar-width: none">
           <table class="w-full">
             <thead>
               <tr>
-                <th class="py-5 px-4 text-left">Date</th>
-                <th class="py-5 px-4 text-left">Submission Name</th>
-                <th class="py-5 px-4 text-left">Status</th>
-                <th class="py-5 px-4 text-left">SHA1</th>
-                <th class="py-5 px-4 text-left">Analysis</th>
+                <th class="py-4 px-5 text-left">Date</th>
+                <th class="py-4 px-5 text-left">Submission Name</th>
+                <th class="py-4 px-5 text-left">Status</th>
+                <th class="py-4 px-5 text-left">SHA1</th>
+                <th class="py-4 px-5 text-left">Analysis</th>
               </tr>
             </thead>
-            <tbody class="divide-y">
+            <tbody class="divide-y divide-border border-t border-border">
               <tr v-for="(item, index) in lastAnalyses.analyses" :key="index">
-                <td class="py-6 px-4 text-left font-semibold">{{ convertDate(item.date) }}</td>
-                <td class="py-6 px-4 text-left text-wrap max-w-40 truncate">
+                <td class="py-4 px-5 text-left font-semibold">{{ convertDate(item.date) }}</td>
+                <td class="py-4 px-5 text-left text-wrap max-w-40 truncate">
                   {{ item.submission_name }}
                 </td>
-                <td class="py-6 px-4 text-left font-semibold">{{ item.status }}</td>
-                <td class="py-6 px-4 text-left">
+                <td class="py-4 px-5 text-left"><span class="rounded-full bg-background-mute px-2.5 py-0.5 text-xs font-medium">{{ item.status }}</span></td>
+                <td class="py-4 px-5 text-left font-mono text-xs text-muted">
                   {{ item.sample?.sha1 }}
                 </td>
-                <td class="py-6 px-4 text-left">
+                <td class="py-4 px-5 text-left">
                   <router-link :to="{ name: ROUTE_NAMES.ANALYSIS, params: { uuid: item.uuid } }">{{
                     item.uuid
                   }}</router-link>

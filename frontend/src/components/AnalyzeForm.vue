@@ -4,7 +4,7 @@ import { lastAnalysisByHash } from '@/utils'
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import SandboxListbox from './SandboxListbox.vue'
-import ToolTip from './ToolTip.vue'
+import { ArrowUpTrayIcon } from '@heroicons/vue/24/outline'
 import { api, apiRequest, fetchAPI, type Analysis } from '@/api'
 
 const sandboxListBox = ref<InstanceType<typeof SandboxListbox> | null>(null)
@@ -68,58 +68,45 @@ function resetForm() {
 </script>
 
 <template>
-  <div class="flex-col flex justify-center items-center">
-    <form @submit.prevent="postAnalysis">
-      <div class="flex-col flex justify-center items-center">
-        <input
-          type="file"
-          @change="handleFileChange"
-          ref="fileInput"
-          class="text-sm border border-gray-300 rounded-lg p-3 focus:outline-none w-xs"
-        />
+  <div class="card w-full p-6 text-left">
+    <form @submit.prevent="postAnalysis" class="flex flex-col gap-4">
+      <label
+        class="group flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-border px-6 py-10 text-center transition hover:border-kblue-200 hover:bg-kblue-200/5"
+        :class="{ 'border-kblue-200 bg-kblue-200/5': file }"
+      >
+        <ArrowUpTrayIcon class="h-8 text-muted transition group-hover:text-kblue-100" />
+        <span v-if="!file" class="text-sm text-text">
+          <span class="font-semibold text-kblue-100">Choose a file</span> to analyze
+        </span>
+        <span v-else class="max-w-full truncate font-mono text-sm text-heading">{{
+          file.name
+        }}</span>
+        <span class="text-xs text-muted">Linux ELF binaries and scripts</span>
+        <input type="file" @change="handleFileChange" ref="fileInput" class="sr-only" />
+      </label>
 
-        <!-- adjust padding here so that it works with both buttons -->
-        <div v-if="file" class="pt-2">
-          <p><strong>Selected file:</strong> {{ file.name }}</p>
-        </div>
+      <div v-if="file">
+        <p class="mb-1.5 text-xs font-medium tracking-wide text-muted uppercase">Sandbox</p>
+        <SandboxListbox ref="sandboxListBox" class="w-full" />
       </div>
 
-      <div v-if="file" class="pt-4 flex justify-center">
-        <ToolTip tip="Select sandbox" position="right">
-          <template v-slot:content>
-            <SandboxListbox ref="sandboxListBox" class="w-xs" />
-          </template>
-        </ToolTip>
-      </div>
-
-      <div class="flex flex-col items-center justify-center pt-4">
-        <button
-          :disabled="!file"
-          :hidden="!file || lastAnalysis != null"
-          class="font-medium py-2 px-10 rounded-lg btn-primary"
-        >
-          Analyze
-        </button>
-      </div>
+      <button
+        v-if="file && lastAnalysis == null"
+        :disabled="!file"
+        class="btn-primary w-full rounded-xl py-3"
+      >
+        Analyze
+      </button>
     </form>
 
-    <div v-if="lastAnalysis" class="flex w-xs items-center justify-center pt-3">
-      <button
-        @click="goToLastAnalysis"
-        :disabled="!lastAnalysis"
-        :hidden="!lastAnalysis"
-        class="font-medium w-1/2 h-full py-4 px-2 rounded-xl btn-primary"
-      >
-        View Last Analysis
-      </button>
-      <div class="px-3"></div>
-      <button
-        :disabled="!lastAnalysis"
-        :hidden="!lastAnalysis"
-        class="font-medium w-1/2 h-full py-4 px-2 rounded-xl btn-primary"
-      >
-        Re-analyze
-      </button>
+    <div v-if="lastAnalysis" class="mt-4">
+      <p class="mb-3 text-sm text-muted">This sample has already been analyzed.</p>
+      <div class="flex gap-3">
+        <button @click="goToLastAnalysis" class="btn-primary flex-1 rounded-xl py-3">
+          View last analysis
+        </button>
+        <button class="btn-secondary flex-1 rounded-xl py-3">Re-analyze</button>
+      </div>
     </div>
   </div>
 </template>
