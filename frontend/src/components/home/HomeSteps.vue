@@ -53,7 +53,7 @@ const steps = [
   padding: 1.5rem;
   border: 1px solid var(--color-border);
   border-radius: 1rem;
-  background: oklch(32.173% 0.06847 235.23 / 0.35);
+  background: var(--surface-card);
   transition: border-color 0.15s;
 }
 .step:hover {

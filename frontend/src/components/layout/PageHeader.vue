@@ -42,7 +42,7 @@ defineProps<{
   margin-left: -50vw;
   margin-bottom: 4rem;
   overflow: hidden;
-  background: oklch(16.559% 0.03187 226.68 / 0.45);
+  background: var(--surface-band);
   border-bottom: 1px solid var(--color-border);
 }
 .icon-ring {

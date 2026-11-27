@@ -45,7 +45,7 @@ const brand = 'Kunai Sandbox'.split('')
   left: 50%;
   width: 100vw;
   margin-left: -50vw;
-  background: oklch(16.559% 0.03187 226.68 / 0.45);
+  background: var(--surface-band);
   border-bottom: 1px solid var(--color-border);
 }
 .brand {

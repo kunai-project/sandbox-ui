@@ -1,37 +1,27 @@
 <script lang="ts" setup>
-import { nextTick, ref } from 'vue'
+import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { config } from '@/config.ts'
 import { ROUTE_NAMES } from '@/router'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-import { faMagnifyingGlass, faXmark } from '@fortawesome/free-solid-svg-icons'
+import { faMagnifyingGlass, faMoon, faSun, faXmark } from '@fortawesome/free-solid-svg-icons'
 import { faGithub } from '@fortawesome/free-brands-svg-icons'
 import IconKunai from './icons/IconKunai.vue'
+import { useTheme } from '@/composables/useTheme'
 
-const search = ref<string | null>(null)
+const search = ref('')
 const router = useRouter()
-const searchOpen = ref(false)
-const searchInput = ref<HTMLInputElement | null>(null)
+const { theme, toggle: toggleTheme } = useTheme()
 
-async function openSearch() {
-  searchOpen.value = true
-  await nextTick()
-  searchInput.value?.focus()
+function clearSearch() {
+  search.value = ''
 }
 
-function closeSearch() {
-  searchOpen.value = false
-  search.value = null
-}
-
-function handleInputChange(event: Event) {
-  const target = event.target as HTMLInputElement
-  search.value = target.value
-}
-
-async function handleEnter() {
-  router.push({ name: ROUTE_NAMES.ANALYSIS_LIST, query: { search: search.value } })
-  closeSearch()
+function handleEnter() {
+  const term = search.value.trim()
+  if (!term) return
+  router.push({ name: ROUTE_NAMES.ANALYSIS_LIST, query: { search: term } })
+  clearSearch()
 }
 </script>
 
@@ -54,25 +44,48 @@ async function handleEnter() {
       <div class="flex-grow"></div>
 
       <div class="flex items-center gap-2">
-        <div v-if="searchOpen" class="relative flex h-10 w-72 items-center">
-          <FontAwesomeIcon :icon="faMagnifyingGlass" class="pointer-events-none absolute left-3.5 text-sm text-muted" />
+        <div class="relative hidden h-10 w-80 items-center lg:flex">
+          <FontAwesomeIcon
+            :icon="faMagnifyingGlass"
+            class="pointer-events-none absolute left-3.5 text-sm text-muted"
+          />
           <input
-            ref="searchInput"
-            @change="handleInputChange"
-            @keyup.enter="handleEnter"
-            @keyup.esc="closeSearch"
-            @blur="!search && closeSearch()"
             v-model="search"
-            type="text"
-            placeholder="Hash or file name…"
+            @keyup.enter="handleEnter"
+            @keyup.esc="clearSearch"
+            type="search"
+            aria-label="Search analyses by hash or file name"
+            placeholder="Search by hash or file name…"
             class="h-full w-full rounded-full border border-border bg-background-soft pr-9 pl-9 font-mono text-sm placeholder:font-sans placeholder:text-muted focus:border-kblue-200 focus:ring-2 focus:ring-kblue-200/30 focus:outline-none"
           />
-          <button type="button" @click="closeSearch" class="absolute right-3 text-muted" aria-label="Close search">
+          <button
+            v-if="search"
+            type="button"
+            @click="clearSearch"
+            class="absolute right-3 text-muted"
+            aria-label="Clear search"
+          >
             <FontAwesomeIcon :icon="faXmark" />
           </button>
         </div>
-        <button v-else type="button" @click="openSearch" class="nav-icon" aria-label="Search">
-          <FontAwesomeIcon :icon="faMagnifyingGlass" class="text-lg" />
+        <!-- small screens: the field is hidden, link to the analyses page instead -->
+        <span class="lg:hidden">
+          <router-link
+            :to="{ name: ROUTE_NAMES.ANALYSIS_LIST }"
+            class="nav-icon"
+            aria-label="Search analyses"
+          >
+            <FontAwesomeIcon :icon="faMagnifyingGlass" class="text-lg" />
+          </router-link>
+        </span>
+        <button
+          type="button"
+          class="nav-icon"
+          :aria-label="theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'"
+          :title="theme === 'dark' ? 'Light theme' : 'Dark theme'"
+          @click="toggleTheme"
+        >
+          <FontAwesomeIcon :icon="theme === 'dark' ? faSun : faMoon" class="text-lg" />
         </button>
         <a :href="config.sandboxUILink" class="nav-icon" aria-label="Source on GitHub">
           <FontAwesomeIcon :icon="faGithub" class="text-xl" />

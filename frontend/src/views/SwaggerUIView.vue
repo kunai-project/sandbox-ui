@@ -10,6 +10,7 @@ import PageHeader from '@/components/layout/PageHeader.vue'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import { faCode, faDownload } from '@fortawesome/free-solid-svg-icons'
 import { api, apiRequest, fetchAPI } from '@/api'
+import { useTheme } from '@/composables/useTheme'
 
 // 'explorer' = Vitrine <vt-openapi> themed with the site colors
 type Viewer = 'explorer' | 'swagger'
@@ -40,6 +41,9 @@ onMounted(async () => {
   specJson.value = JSON.stringify(spec)
   if (viewer.value === 'swagger') initSwagger()
 })
+
+// Vitrine components follow the site theme
+const { theme } = useTheme()
 </script>
 
 <template>
@@ -85,7 +89,7 @@ onMounted(async () => {
         <vt-openapi
           v-show="viewer === 'explorer'"
           class="vt-kunai block"
-          theme="dark"
+          :theme="theme"
           variant="full"
           :content.prop="specJson"
         ></vt-openapi>
@@ -101,7 +105,7 @@ onMounted(async () => {
   padding: 0.25rem;
   border-radius: 0.75rem;
   border: 1px solid var(--color-border);
-  background: oklch(16.559% 0.03187 226.68 / 0.6);
+  background: var(--surface-sunken);
 }
 .toggle button {
   display: inline-flex;

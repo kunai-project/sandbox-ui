@@ -1,14 +1,14 @@
 <script setup lang="ts">
-import IconKunai from '@/components/icons/IconKunai.vue'
+import KunaiLoader from '@/components/common/KunaiLoader.vue'
 
 withDefaults(defineProps<{ rows?: number }>(), { rows: 10 })
 </script>
 
 <template>
   <div class="skeleton-wrap" role="status" aria-live="polite">
+    <!-- loading strip on top, rows stay visible -->
     <div class="loader">
-      <IconKunai class="h-14" loading />
-      <p class="mt-3 font-mono text-xs tracking-widest text-muted uppercase">Loading analyses…</p>
+      <KunaiLoader inline :size="2.75" label="Loading analyses…" />
     </div>
 
     <div class="header-row">
@@ -35,30 +35,21 @@ withDefaults(defineProps<{ rows?: number }>(), { rows: 10 })
   overflow: hidden;
   border: 1px solid var(--color-border);
   border-radius: 1rem;
-  background: oklch(32.173% 0.06847 235.23 / 0.35);
+  background: var(--surface-card);
 }
 .loader {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  /* near the top so it stays visible however many rows there are */
-  justify-content: flex-start;
-  padding-top: 9rem;
-  background: radial-gradient(
-    28rem 16rem at 50% 12rem,
-    oklch(16.559% 0.03187 226.68 / 0.85),
-    transparent
-  );
+  justify-content: center;
+  padding: 1.25rem;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--surface-head);
 }
 .header-row {
   display: flex;
   gap: 1.5rem;
   padding: 1rem 1.5rem;
   border-bottom: 1px solid var(--color-border);
-  background: oklch(16.559% 0.03187 226.68 / 0.4);
+  background: var(--surface-head);
 }
 .row {
   display: flex;
@@ -77,9 +68,9 @@ withDefaults(defineProps<{ rows?: number }>(), { rows: 10 })
   border-radius: 0.4rem;
   background: linear-gradient(
     90deg,
-    oklch(100% 0 0 / 0.05) 25%,
-    oklch(100% 0 0 / 0.11) 50%,
-    oklch(100% 0 0 / 0.05) 75%
+    var(--bone-base) 25%,
+    var(--bone-shine) 50%,
+    var(--bone-base) 75%
   );
   background-size: 200% 100%;
   animation: shimmer 1.4s ease-in-out infinite;

@@ -5,6 +5,7 @@ import { onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import SandboxSelect from './SandboxSelect.vue'
 import 'vitrine/upload'
+import { useTheme } from '@/composables/useTheme'
 import { api, apiRequest, fetchAPI, type Analysis } from '@/api'
 
 const sandboxListBox = ref<InstanceType<typeof SandboxSelect> | null>(null)
@@ -91,6 +92,9 @@ function resetForm() {
   lastAnalysis.value = null
   uploadField.value?.clear()
 }
+
+// Vitrine components follow the site theme
+const { theme } = useTheme()
 </script>
 
 <template>
@@ -99,7 +103,7 @@ function resetForm() {
       <vt-upload
         ref="uploadField"
         class="sample-upload vt-kunai"
-        theme="dark"
+        :theme="theme"
         hint="ELF binaries and scripts, one file at a time"
         :previews="'false'"
         @vt-change="handleFileChange"
@@ -166,7 +170,7 @@ function resetForm() {
 .upload-panel {
   padding: 2.5rem;
   border-radius: 1.25rem;
-  background: oklch(32.173% 0.06847 235.23 / 0.55);
+  background: var(--surface-panel);
   border: 1px solid var(--color-border);
   box-shadow: 0 30px 80px -40px oklch(0% 0 0 / 0.7);
 }

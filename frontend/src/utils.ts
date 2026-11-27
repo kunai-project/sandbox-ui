@@ -53,3 +53,27 @@ export async function devLoadingDelay(): Promise<void> {
     await new Promise((resolve) => setTimeout(resolve, config.devLoadingDelayMs))
   }
 }
+
+/** Human readable size (e.g. "1.2 MB"). */
+export function formatSize(bytes: number): string {
+  const units = ['B', 'KB', 'MB', 'GB']
+  let value = bytes
+  let unit = 0
+  while (value >= 1024 && unit < units.length - 1) {
+    value /= 1024
+    unit++
+  }
+  return `${unit === 0 ? value : value.toFixed(1)} ${units[unit]}`
+}
+
+/** Elapsed time since a date, as "m:ss". */
+export function elapsed(since: Date, now: Date = new Date()): string {
+  const seconds = Math.max(0, Math.floor((now.getTime() - since.getTime()) / 1000))
+  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
+}
+
+/** Parses the backend date format "2026-11-27 09:18:53 +0000". */
+export function parseBackendDate(value: string): Date {
+  const iso = value.replace(' ', 'T').replace(/ ([+-]\d{2})(\d{2})$/, '$1:$2')
+  return new Date(iso)
+}

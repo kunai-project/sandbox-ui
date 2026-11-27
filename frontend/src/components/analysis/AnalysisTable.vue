@@ -1,19 +1,12 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-import {
-  faChevronRight,
-  faCircleCheck,
-  faCircleXmark,
-  faClock,
-  faFileCode,
-  faSpinner,
-} from '@fortawesome/free-solid-svg-icons'
-import type { IconDefinition } from '@fortawesome/fontawesome-svg-core'
+import { faChevronRight, faFileCode } from '@fortawesome/free-solid-svg-icons'
 import { ROUTE_NAMES } from '@/router'
-import { AnalysisStatus, type Analysis } from '@/api'
+import type { Analysis } from '@/api'
 import { formatDate, timeAgo } from '@/utils'
 import CopyButton from '@/components/common/CopyButton.vue'
+import StatusBadge from '@/components/analysis/StatusBadge.vue'
 
 defineProps<{
   analyses: Analysis[]
@@ -21,13 +14,6 @@ defineProps<{
 
 const router = useRouter()
 
-const statusStyle: Record<AnalysisStatus, { icon: IconDefinition; class: string; spin?: boolean }> = {
-  [AnalysisStatus.Terminated]: { icon: faCircleCheck, class: 'status-ok' },
-  [AnalysisStatus.Running]: { icon: faSpinner, class: 'status-running', spin: true },
-  [AnalysisStatus.Queued]: { icon: faClock, class: 'status-waiting' },
-  [AnalysisStatus.Unqueued]: { icon: faClock, class: 'status-waiting' },
-  [AnalysisStatus.Failed]: { icon: faCircleXmark, class: 'status-failed' },
-}
 
 function open(analysis: Analysis) {
   router.push({ name: ROUTE_NAMES.ANALYSIS, params: { uuid: analysis.uuid } })
@@ -56,13 +42,7 @@ function open(analysis: Analysis) {
           @keyup.enter="open(analysis)"
         >
           <td>
-            <span class="status" :class="statusStyle[analysis.status].class">
-              <FontAwesomeIcon
-                :icon="statusStyle[analysis.status].icon"
-                :spin="statusStyle[analysis.status].spin"
-              />
-              {{ analysis.status }}
-            </span>
+            <StatusBadge :status="analysis.status" />
           </td>
           <td>
             <div class="flex items-center gap-3">
@@ -99,13 +79,13 @@ function open(analysis: Analysis) {
   overflow-x: auto;
   border: 1px solid var(--color-border);
   border-radius: 1rem;
-  background: oklch(32.173% 0.06847 235.23 / 0.35);
+  background: var(--surface-card);
 }
 .hash-label {
   justify-self: start;
   padding: 0.1rem 0.4rem;
   border-radius: 0.3rem;
-  background: oklch(16.559% 0.03187 226.68 / 0.6);
+  background: var(--surface-sunken);
   font-size: 0.625rem;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -115,7 +95,7 @@ th {
   padding: 0.9rem 1.5rem;
   text-align: left;
   border-bottom: 1px solid var(--color-border);
-  background: oklch(16.559% 0.03187 226.68 / 0.4);
+  background: var(--surface-head);
 }
 td {
   padding: 1.1rem 1.5rem;
@@ -140,31 +120,5 @@ td {
 .row:hover .chevron {
   color: var(--color-kblue-50);
   transform: translateX(3px);
-}
-.status {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.25rem 0.7rem;
-  border-radius: 9999px;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  text-transform: capitalize;
-}
-.status-ok {
-  color: oklch(85% 0.13 160);
-  background: oklch(85% 0.13 160 / 0.12);
-}
-.status-running {
-  color: var(--color-kblue-50);
-  background: oklch(72.562% 0.16139 238.43 / 0.15);
-}
-.status-waiting {
-  color: oklch(85% 0.13 85);
-  background: oklch(85% 0.13 85 / 0.12);
-}
-.status-failed {
-  color: oklch(75% 0.15 25);
-  background: oklch(75% 0.15 25 / 0.12);
 }
 </style>

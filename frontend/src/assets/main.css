@@ -32,6 +32,62 @@
   --color-text-secondary: var(--color-text);
 
   --section-gap: 160px;
+
+  /* surfaces used by cards, tables and bands (overridden by the light theme) */
+  --surface-card: oklch(32.173% 0.06847 235.23 / 0.35);
+  --surface-sunken: oklch(16.559% 0.03187 226.68 / 0.6);
+  --surface-band: oklch(16.559% 0.03187 226.68 / 0.45);
+  --surface-head: oklch(16.559% 0.03187 226.68 / 0.4);
+  --surface-panel: oklch(32.173% 0.06847 235.23 / 0.55);
+  --surface-overlay: oklch(16.559% 0.03187 226.68 / 0.85);
+  --surface-hover: oklch(100% 0 0 / 0.03);
+  --bone-base: oklch(100% 0 0 / 0.09);
+  --bone-shine: oklch(100% 0 0 / 0.22);
+
+  /* status colors (StatusBadge) */
+  --status-ok-fg: oklch(85% 0.13 160);
+  --status-ok-bg: oklch(85% 0.13 160 / 0.12);
+  --status-waiting-fg: oklch(85% 0.13 85);
+  --status-waiting-bg: oklch(85% 0.13 85 / 0.12);
+  --status-failed-fg: oklch(75% 0.15 25);
+  --status-failed-bg: oklch(75% 0.15 25 / 0.12);
+}
+
+/* Light theme: <html data-theme="light"> (see composables/useTheme.ts) */
+:root[data-theme='light'] {
+  --color-background-hard: oklch(95.5% 0.012 235);
+  --color-background: oklch(98.5% 0.005 235);
+  --color-background-soft: oklch(94% 0.016 235);
+  --color-background-mute: oklch(90% 0.022 235);
+
+  --color-border: oklch(46% 0.1 237 / 0.16);
+  --color-border-hover: oklch(46% 0.1 237 / 0.32);
+
+  --color-heading: oklch(22% 0.045 235);
+  --color-text: oklch(32% 0.035 235);
+  --color-text-hover: oklch(15% 0.03 235);
+  --color-muted: oklch(50% 0.03 235);
+
+  /* accent text needs a darker blue on a light background */
+  --color-kblue-50: oklch(46.023% 0.10089 237.26);
+  --color-kblue-100: oklch(50% 0.11 237);
+
+  --surface-card: oklch(100% 0 0);
+  --surface-sunken: oklch(95.5% 0.012 235);
+  --surface-band: oklch(94.5% 0.018 235);
+  --surface-head: oklch(96.5% 0.01 235);
+  --surface-panel: oklch(100% 0 0 / 0.85);
+  --surface-overlay: oklch(99% 0.004 235 / 0.92);
+  --surface-hover: oklch(46% 0.1 237 / 0.05);
+  --bone-base: oklch(46% 0.1 237 / 0.11);
+  --bone-shine: oklch(46% 0.1 237 / 0.24);
+
+  --status-ok-fg: oklch(45% 0.12 160);
+  --status-ok-bg: oklch(60% 0.13 160 / 0.14);
+  --status-waiting-fg: oklch(48% 0.11 70);
+  --status-waiting-bg: oklch(75% 0.14 80 / 0.2);
+  --status-failed-fg: oklch(50% 0.17 25);
+  --status-failed-bg: oklch(65% 0.17 25 / 0.14);
 }
 
 @theme {
@@ -111,7 +167,7 @@ table tbody tr {
 }
 
 table tbody tr:hover {
-  background: oklch(100% 0 0 / 0.03);
+  background: var(--surface-hover);
 }
 }
 
@@ -155,7 +211,8 @@ table tbody tr:hover {
 
 .btn-secondary {
   background-color: var(--color-secondary);
-  color: var(--color-heading);
+  /* always light text: the button stays dark blue in both themes */
+  color: oklch(98% 0.01 235);
 }
 
 .btn-secondary:hover {
