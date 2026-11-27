@@ -22,3 +22,26 @@ export async function lastAnalysisByHash(hash: string | null): Promise<Analysis 
 
   return analyses[0]
 }
+
+/** Full date and time, 24-hour, with the time zone (e.g. "27/11/2026, 09:46:23 CET"). */
+export function formatDate(timestamp: string): string {
+  return new Intl.DateTimeFormat('en-GB', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    timeZoneName: 'short',
+    hour12: false,
+  }).format(new Date(timestamp))
+}
+
+/** Short relative time (e.g. "5 min ago"). */
+export function timeAgo(timestamp: string): string {
+  const seconds = Math.max(0, (Date.now() - new Date(timestamp).getTime()) / 1000)
+  if (seconds < 60) return 'just now'
+  if (seconds < 3600) return `${Math.floor(seconds / 60)} min ago`
+  if (seconds < 86400) return `${Math.floor(seconds / 3600)} h ago`
+  return `${Math.floor(seconds / 86400)} d ago`
+}

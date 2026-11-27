@@ -91,7 +91,7 @@ function resetForm() {
     <form @submit.prevent="postAnalysis" class="flex flex-col gap-8">
       <vt-upload
         ref="uploadField"
-        class="sample-upload"
+        class="sample-upload vt-kunai"
         theme="dark"
         hint="ELF binaries and scripts, one file at a time"
         :previews="'false'"
@@ -124,18 +124,7 @@ function resetForm() {
 </template>
 
 <style scoped>
-/* Vitrine tokens mapped onto the Kunai palette */
 .sample-upload {
-  --vt-surface: var(--color-background-soft);
-  --vt-surface-sunken: var(--color-background-hard);
-  --vt-surface-raised: var(--color-background-mute);
-  --vt-border: var(--color-border);
-  --vt-border-strong: var(--color-border-hover);
-  --vt-fg: var(--color-text);
-  --vt-fg-muted: var(--color-muted);
-  --vt-accent: var(--color-kblue-200);
-  --vt-accent-fg: var(--color-kblue-50);
-  --vt-accent-soft: oklch(72.562% 0.16139 238.43 / 0.12);
   --vt-radius: 14px;
   display: block;
 }

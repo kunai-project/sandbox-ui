@@ -116,6 +116,24 @@ table tbody tr:hover {
 }
 
 @layer components {
+/* Vitrine (vt-*) design tokens mapped onto the Kunai palette: add class="vt-kunai" */
+.vt-kunai {
+  --vt-surface: var(--color-background-soft);
+  --vt-surface-sunken: var(--color-background-hard);
+  --vt-surface-raised: var(--color-background-mute);
+  --vt-border: var(--color-border);
+  --vt-border-strong: var(--color-border-hover);
+  --vt-fg: var(--color-text);
+  --vt-fg-muted: var(--color-muted);
+  --vt-accent: var(--color-kblue-200);
+  --vt-accent-fg: var(--color-kblue-50);
+  --vt-accent-soft: oklch(72.562% 0.16139 238.43 / 0.12);
+  --vt-line-highlight: oklch(72.562% 0.16139 238.43 / 0.1);
+  --vt-syntax-attr: var(--color-kblue-50);
+  --vt-syntax-function: var(--color-kblue-100);
+  --vt-font-mono: var(--font-mono);
+}
+
 .icon {
   background-color: transparent;
 }

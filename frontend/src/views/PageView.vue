@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import NavBar from '@/components/NavBar.vue'
 import SiteFooter from '@/components/layout/SiteFooter.vue'
+import ScrollTopButton from '@/components/layout/ScrollTopButton.vue'
 </script>
 
 <template>
@@ -11,4 +12,5 @@ import SiteFooter from '@/components/layout/SiteFooter.vue'
   </main>
 
   <SiteFooter />
+  <ScrollTopButton />
 </template>
