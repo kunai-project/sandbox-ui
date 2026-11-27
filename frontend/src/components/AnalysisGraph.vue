@@ -2,8 +2,8 @@
 /**
  * Static process graph (graph.svg from kunai-sandbox, drawn by Graphviz).
  * The SVG itself is shown untouched; this component only frames it:
- * canvas in the active theme's colors (in dark mode Graphviz's black lines and
- * text and white node fills are recolored by CSS, other colors kept), pan/zoom,
+ * canvas in the active theme's colors (in dark mode only the black edges and
+ * edge labels are lightened; nodes keep their colors), pan/zoom,
  * toolbar and real fullscreen.
  */
 import { ref, onMounted, onBeforeUnmount, watch, nextTick } from 'vue'
@@ -12,6 +12,7 @@ import svgPanZoom from 'svg-pan-zoom'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import {
   faCompress,
+  faCrosshairs,
   faExpand,
   faMagnifyingGlassMinus,
   faMagnifyingGlassPlus,
@@ -73,6 +74,32 @@ function fitView() {
   pz.zoomBy(0.92) // a margin so the outer nodes do not touch the frame
 }
 
+// zoom in close on the first node, the one at the top of the tree, shown at the
+// top of the frame
+function focusFirstNode() {
+  const pz = panZoomInstance.value
+  const box = svgContainer.value
+  if (!pz || !box) return
+  const nodes = Array.from(box.querySelectorAll<SVGGElement>('g.node'))
+  if (!nodes.length) return
+  const target = nodes.reduce((top, n) =>
+    n.getBoundingClientRect().top < top.getBoundingClientRect().top ? n : top,
+  )
+
+  const frameRect = box.getBoundingClientRect()
+  const anchor = { x: frameRect.width / 2, y: frameRect.height * 0.18 }
+
+  // 1. node at the anchor point, 2. zoom so the node takes ~35% of the width
+  let node = target.getBoundingClientRect()
+  pz.panBy({
+    x: frameRect.left + anchor.x - (node.left + node.width / 2),
+    y: frameRect.top + anchor.y - (node.top + node.height / 2),
+  })
+  node = target.getBoundingClientRect()
+  const factor = (frameRect.width * 0.35) / Math.max(node.width, 1)
+  pz.zoomAtPoint(Math.min(pz.getZoom() * factor, 10), anchor)
+}
+
 // real fullscreen (browser Fullscreen API); Esc leaves it
 async function toggleFullscreen() {
   if (document.fullscreenElement) await document.exitFullscreen()
@@ -109,6 +136,14 @@ watch(() => props.svgUrl, fetchSvg)
       </button>
       <button type="button" title="Zoom out" aria-label="Zoom out" @click="panZoomInstance?.zoomOut()">
         <FontAwesomeIcon :icon="faMagnifyingGlassMinus" />
+      </button>
+      <button
+        type="button"
+        title="Zoom on the first node"
+        aria-label="Zoom on the first node"
+        @click="focusFirstNode"
+      >
+        <FontAwesomeIcon :icon="faCrosshairs" />
       </button>
       <button type="button" title="Fit to view" aria-label="Fit to view" @click="fitView">
         <FontAwesomeIcon :icon="faUpRightAndDownLeftFromCenter" />
@@ -206,36 +241,18 @@ watch(() => props.svgUrl, fetchSvg)
 </style>
 
 <style>
-/* Dark theme: Graphviz draws in black on white. Recolor only those two colors
-   (lines, arrows, text, node fills); red and grey are kept, blue and green
-   only get brighter.
+/* Dark theme: nodes keep Graphviz's own colors. Only the black parts of the
+   edges (lines, arrowheads, labels) would vanish on the dark canvas, so only
+   those are lightened; colored edges (blue, green, purple) are untouched.
    Global block: the SVG is injected with v-html, outside Vue's scope. */
-[data-theme='dark'] .graph-frame [stroke='black'] {
+[data-theme='dark'] .graph-frame g.edge [stroke='black'] {
   stroke: #c9d8e4;
 }
-[data-theme='dark'] .graph-frame polygon[fill='black'],
-[data-theme='dark'] .graph-frame path[fill='black'] {
+[data-theme='dark'] .graph-frame g.edge [fill='black'] {
   fill: #c9d8e4;
 }
-[data-theme='dark'] .graph-frame polygon[fill='white'],
-[data-theme='dark'] .graph-frame path[fill='white'] {
-  fill: #0f2433;
-}
-/* same hues, brighter so they stay readable on the dark canvas */
-[data-theme='dark'] .graph-frame [stroke='blue'] {
-  stroke: #60a5fa;
-}
-[data-theme='dark'] .graph-frame [fill='blue'] {
-  fill: #60a5fa;
-}
-[data-theme='dark'] .graph-frame [stroke='green'] {
-  stroke: #4ade80;
-}
-[data-theme='dark'] .graph-frame [fill='green'] {
-  fill: #4ade80;
-}
-[data-theme='dark'] .graph-frame text:not([fill]),
-[data-theme='dark'] .graph-frame text[fill='black'] {
+[data-theme='dark'] .graph-frame g.edge text:not([fill]),
+[data-theme='dark'] .graph-frame g.edge text[fill='black'] {
   fill: #e3eef6;
 }
 </style>
