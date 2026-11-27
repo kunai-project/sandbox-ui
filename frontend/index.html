@@ -1,11 +1,14 @@
 <!DOCTYPE html>
-<html lang="">
+<html lang="en">
   <head>
     <meta charset="UTF-8">
     <!--<link rel="icon" href="/favicon.ico">-->
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kunai Sandbox</title>
+    <!-- Paint the dark Kunai background before the CSS bundle loads (no white flash) -->
+    <meta name="color-scheme" content="dark">
+    <style>html, body { background: oklch(24% 0.05 236); }</style>
   </head>
   <body>
     <div id="app"></div>

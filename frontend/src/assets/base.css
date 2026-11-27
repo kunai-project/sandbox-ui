@@ -1,3 +1,5 @@
+/* Inside the base layer so Tailwind utilities (mx-auto, mt-*, ...) can override it */
+@layer base {
 *,
 *::before,
 *::after {
@@ -13,9 +15,6 @@ body {
     radial-gradient(1200px 600px at 50% -10%, oklch(72% 0.15 230 / 0.12), transparent 70%),
     var(--color-background);
   background-attachment: fixed;
-  transition:
-    color 0.5s,
-    background-color 0.5s;
   line-height: 1.6;
   font-family:
     Inter,
@@ -34,4 +33,5 @@ body {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
 }

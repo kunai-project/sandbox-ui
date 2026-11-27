@@ -3,52 +3,46 @@
 
 /* color palette from <https://github.com/vuejs/theme> */
 :root {
-  /* Redesign: deep ink background, cyan accent */
-  --ink-950: oklch(14% 0.02 250);
-  --ink-900: oklch(18% 0.025 250);
-  --ink-800: oklch(23% 0.03 250);
-  --ink-700: oklch(30% 0.035 250);
-  --ink-500: oklch(55% 0.03 250);
+  /* Kunai palette: deep Kunai blue backgrounds, light-cyan accent */
+  --color-background-hard: var(--color-kblue-700);
+  --color-background: oklch(24% 0.05 236);
+  --color-background-soft: var(--color-kblue-600);
+  --color-background-mute: var(--color-kblue-500);
 
-  --color-background-hard: var(--ink-950);
-  --color-background: var(--ink-900);
-  --color-background-soft: var(--ink-800);
-  --color-background-mute: var(--ink-700);
+  --color-border: oklch(72% 0.16 238 / 0.18);
+  --color-border-hover: oklch(72% 0.16 238 / 0.4);
 
-  --color-border: oklch(100% 0 0 / 0.09);
-  --color-border-hover: oklch(100% 0 0 / 0.18);
-
-  --color-heading: oklch(97% 0.01 250);
-  --color-text: oklch(90% 0.015 250);
+  --color-heading: oklch(98% 0.01 235);
+  --color-text: oklch(92% 0.02 235);
   --color-text-hover: oklch(100% 0 0);
-  --color-muted: var(--ink-500);
+  --color-muted: oklch(72% 0.05 235);
 
   --color-primary: var(--color-kblue-200);
-  --color-primary-hover: var(--color-kblue-100);
-  --color-secondary: var(--ink-700);
-  --color-secondary-hover: oklch(36% 0.04 250);
-  --color-tertiary: var(--ink-800);
-  --color-tertiary-hover: var(--ink-700);
+  --color-primary-hover: var(--color-kblue-50);
+  --color-secondary: var(--color-kblue-500);
+  --color-secondary-hover: var(--color-kblue-400);
+  --color-tertiary: var(--color-kblue-600);
+  --color-tertiary-hover: var(--color-kblue-500);
   --color-info: var(--color-kblue-400);
   --color-info-hover: var(--color-kblue-300);
   --color-accent: var(--color-kblue-50);
   --color-accent-hover: var(--color-kblue-200);
 
-  --color-text-primary: var(--ink-950);
+  --color-text-primary: var(--color-kblue-700);
   --color-text-secondary: var(--color-text);
 
   --section-gap: 160px;
 }
 
 @theme {
-  --color-kblue-50: oklch(82% 0.12 220);
-  --color-kblue-100: oklch(78% 0.14 225);
-  --color-kblue-200: oklch(72% 0.15 230);
-  --color-kblue-300: oklch(64% 0.14 235);
-  --color-kblue-400: oklch(55% 0.12 238);
-  --color-kblue-500: oklch(46% 0.1 237);
-  --color-kblue-600: oklch(32% 0.07 235);
-  --color-kblue-700: oklch(20% 0.03 230);
+  --color-kblue-50: oklch(77.725% 0.13804 231.95);
+  --color-kblue-100: oklch(75.937% 0.14728 233.52);
+  --color-kblue-200: oklch(72.562% 0.16139 238.43);
+  --color-kblue-300: oklch(64.594% 0.14436 238.5);
+  --color-kblue-400: oklch(55.382% 0.12349 238.36);
+  --color-kblue-500: oklch(46.023% 0.10089 237.26);
+  --color-kblue-600: oklch(32.173% 0.06847 235.23);
+  --color-kblue-700: oklch(16.559% 0.03187 226.68);
   --color-kblue-800: oklch(10% 0 none);
   --color-kblue-900: oklch(0% 0 none);
   --color-kblue-950: oklch(0% 0 none);
@@ -72,6 +66,7 @@
   --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 }
 
+@layer base {
 #app {
   max-width: 1280px;
   margin: 0 auto;
@@ -88,10 +83,6 @@ a:hover {
   color: var(--color-text);
 }
 
-.icon {
-  background-color: transparent;
-}
-
 button {
   cursor: pointer;
   transition: background-color 0.15s, color 0.15s, box-shadow 0.15s;
@@ -100,6 +91,34 @@ button {
 button:disabled {
   cursor: not-allowed;
   opacity: 0.5;
+}
+
+h1, h2, h3 {
+  color: var(--color-heading);
+  letter-spacing: -0.02em;
+}
+
+table thead th {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-muted);
+  font-weight: 600;
+}
+
+table tbody tr {
+  border-color: var(--color-border);
+  transition: background-color 0.15s;
+}
+
+table tbody tr:hover {
+  background: oklch(100% 0 0 / 0.03);
+}
+}
+
+@layer components {
+.icon {
+  background-color: transparent;
 }
 
 .btn-primary {
@@ -119,7 +138,7 @@ button:disabled {
 
 .btn-secondary {
   background-color: var(--color-secondary);
-  color: var(--color-text-primary);
+  color: var(--color-heading);
 }
 
 .btn-secondary:hover {
@@ -149,25 +168,4 @@ button:disabled {
   border: 1px solid var(--color-border);
   border-radius: 1rem;
 }
-
-h1, h2, h3 {
-  color: var(--color-heading);
-  letter-spacing: -0.02em;
-}
-
-table thead th {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--color-muted);
-  font-weight: 600;
-}
-
-table tbody tr {
-  border-color: var(--color-border);
-  transition: background-color 0.15s;
-}
-
-table tbody tr:hover {
-  background: oklch(100% 0 0 / 0.03);
 }

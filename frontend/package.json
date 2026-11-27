@@ -15,6 +15,10 @@
     "format": "prettier --write src/"
   },
   "dependencies": {
+    "@fortawesome/fontawesome-svg-core": "^7.3.1",
+    "@fortawesome/free-brands-svg-icons": "^7.3.1",
+    "@fortawesome/free-solid-svg-icons": "^7.3.1",
+    "@fortawesome/vue-fontawesome": "^3.3.3",
     "@headlessui/vue": "^1.7.23",
     "@heroicons/vue": "^2.2.0",
     "@tailwindcss/vite": "^4.0.12",
@@ -22,6 +26,7 @@
     "svg-pan-zoom": "^3.6.2",
     "swagger-ui-dist": "^5.20.5",
     "tailwindcss": "^4.0.12",
+    "vitrine": "github:ecrou-exact/vitrine#v0.14.0",
     "vue": "^3.5.13",
     "vue-router": "^4.5.0"
   },

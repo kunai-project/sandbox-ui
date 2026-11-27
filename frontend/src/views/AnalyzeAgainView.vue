@@ -3,7 +3,7 @@ import PageView from './PageView.vue'
 import { ROUTE_NAMES } from '@/router'
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
-import SandboxListbox from '@/components/SandboxListbox.vue'
+import SandboxSelect from '@/components/upload/SandboxSelect.vue'
 import ToolTip from '@/components/ToolTip.vue'
 import { api, apiRequest, fetchAPI } from '@/api'
 
@@ -11,7 +11,7 @@ const props = defineProps<{
   uuid: string // TypeScript type for UUID
 }>()
 
-const sandboxListBox = ref<InstanceType<typeof SandboxListbox> | null>(null)
+const sandboxListBox = ref<InstanceType<typeof SandboxSelect> | null>(null)
 
 const router = useRouter()
 
@@ -53,7 +53,7 @@ async function analyzeAgain() {
         <div class="pt-4 flex justify-center">
           <ToolTip tip="Select sandbox" position="right">
             <template v-slot:content>
-              <SandboxListbox ref="sandboxListBox" class="w-xs" />
+              <SandboxSelect ref="sandboxListBox" class="w-xs" />
             </template>
           </ToolTip>
         </div>
