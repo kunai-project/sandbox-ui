@@ -9,7 +9,6 @@ import AnalysisTableSkeleton from '@/components/analysis/AnalysisTableSkeleton.v
 import router, { ROUTE_NAMES } from '@/router'
 import { useRoute } from 'vue-router'
 import { apiUrl, api, fetchAPI, type AnalysesSearchResult } from '@/api'
-import { devLoadingDelay } from '@/utils'
 
 const lastAnalyses = ref<AnalysesSearchResult | null>(null)
 const initDone = ref<boolean>(false)
@@ -26,7 +25,6 @@ const hashRegex = /^(?:[0-9a-fA-F]{32}|[0-9a-fA-F]{40}|[0-9a-fA-F]{64}|[0-9a-fA-
 async function initialize() {
   loading.value = true
   try {
-    await devLoadingDelay()
     await load()
   } finally {
     loading.value = false

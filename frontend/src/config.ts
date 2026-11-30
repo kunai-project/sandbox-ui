@@ -7,6 +7,4 @@ export const config = {
   kunaiSandboxLink: 'https://github.com/kunai-project/sandbox',
   kunaiOrgLink: 'https://github.com/kunai-project',
   circlWebsite: 'https://www.circl.lu',
-  /** dev server only: extra wait before analysis lists show, to review loading states (0 = off) */
-  devLoadingDelayMs: 2500,
 }

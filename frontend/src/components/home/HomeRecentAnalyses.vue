@@ -7,13 +7,11 @@ import AnalysisTableSkeleton from '@/components/analysis/AnalysisTableSkeleton.v
 import SectionHeading from '@/components/layout/SectionHeading.vue'
 import { ROUTE_NAMES } from '@/router'
 import { api, apiUrl, fetchAPI, type AnalysesSearchResult, type Analysis } from '@/api'
-import { devLoadingDelay } from '@/utils'
 
 const recent = ref<Analysis[]>([])
 const loading = ref(true)
 
 onMounted(async () => {
-  await devLoadingDelay()
   const params = new URLSearchParams({ offset: '0', limit: '5' })
   const result = await fetchAPI<AnalysesSearchResult>(
     apiUrl(api.endpoints.analysesSearch, undefined, params),
