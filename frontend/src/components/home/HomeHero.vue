@@ -27,7 +27,7 @@ const brand = 'Kunai Sandbox'.split('')
           Run it. <span class="text-kblue-50">Trace it.</span>
         </h1>
         <p class="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-muted">
-          Detonate a sample in an isolated VM and get its full
+          Detonate a Linux sample in an isolated VM and get its full
           <a :href="config.kunaiLink">Kunai</a> trace.
         </p>
       </div>
