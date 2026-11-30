@@ -1,11 +1,24 @@
 <!DOCTYPE html>
-<html lang="">
+<html lang="en">
   <head>
     <meta charset="UTF-8">
     <!--<link rel="icon" href="/favicon.ico">-->
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kunai Sandbox</title>
+    <!-- Paint the dark Kunai background before the CSS bundle loads (no white flash) -->
+    <!-- Apply the saved theme before the CSS bundle loads (no flash); see composables/useTheme.ts -->
+    <script>
+      (function () {
+        var t = localStorage.getItem('theme') === 'light' ? 'light' : 'dark'
+        document.documentElement.dataset.theme = t
+        document.documentElement.style.colorScheme = t
+      })()
+    </script>
+    <style>
+      html, body { background: oklch(24% 0.05 236); }
+      html[data-theme='light'], html[data-theme='light'] body { background: oklch(98.5% 0.005 235); }
+    </style>
   </head>
   <body>
     <div id="app"></div>

@@ -52,6 +52,13 @@ export interface Sandbox {
   distribution: string
 }
 
+// Analyzer load, from /api/analyzer/status
+export interface AnalyzerStatus {
+  running: number
+  queue_len: number
+  queue_cap: number
+}
+
 // Define a type for API methods
 type HttpMethod = 'GET' | 'POST' | 'PUT' | 'DELETE' | 'PATCH'
 
@@ -81,6 +88,7 @@ interface ApiConfig {
     analysisGraph: ApiEndpoint
     analysisMispEvent: ApiEndpoint
     sandboxList: ApiEndpoint
+    analyzerStatus: ApiEndpoint
     openApi: ApiEndpoint
   }
 }
@@ -128,6 +136,10 @@ export const api: ApiConfig = {
     analysisMispEvent: {
       method: 'GET',
       path: '/api/analysis/{uuid}/misp-event',
+    },
+    analyzerStatus: {
+      method: 'GET',
+      path: '/api/analyzer/status',
     },
     sandboxList: {
       method: 'GET',

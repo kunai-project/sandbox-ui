@@ -13,6 +13,12 @@ export const ROUTE_NAMES = {
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
+  // new page: smooth scroll to the top; back/forward: return to where the user was
+  scrollBehavior(to, from, savedPosition) {
+    if (savedPosition) return savedPosition
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    return { top: 0, behavior: reduce ? 'auto' : 'smooth' }
+  },
   routes: [
     {
       path: '/',

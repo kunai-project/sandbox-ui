@@ -3,53 +3,96 @@
 
 /* color palette from <https://github.com/vuejs/theme> */
 :root {
-  --vt-c-white-hard: var(--color-kblue-300);
-  --vt-c-white: var(--color-kblue-200);
-  --vt-c-white-soft: var(--color-kblue-100);
-  --vt-c-white-mute: var(--color-kblue-50);
+  /* Kunai palette: deep Kunai blue backgrounds, light-cyan accent */
+  --color-background-hard: var(--color-kblue-700);
+  --color-background: oklch(24% 0.05 236);
+  --color-background-soft: var(--color-kblue-600);
+  --color-background-mute: var(--color-kblue-500);
 
-  --vt-c-black-hard: var(--color-kblue-600);
-  --vt-c-black: var(--color-kblue-500);
-  --vt-c-black-soft: var(--color-kblue-400);
-  --vt-c-black-mute: var(--color-kblue-200);
+  --color-border: oklch(72% 0.16 238 / 0.18);
+  --color-border-hover: oklch(72% 0.16 238 / 0.4);
 
-  --vt-c-divider-dark-1: rgba(84, 84, 84, 0.65);
-  --vt-c-divider-dark-2: rgba(84, 84, 84, 0.48);
+  --color-heading: oklch(98% 0.01 235);
+  --color-text: oklch(92% 0.02 235);
+  --color-text-hover: oklch(100% 0 0);
+  --color-muted: oklch(72% 0.05 235);
 
-  --vt-c-text-dark-1: rgba(228, 220, 220, 0.548);
-  --vt-c-text-dark-2: rgba(255, 255, 255, 0.849);
-
-  --color-background-hard: var(--vt-c-black-hard);
-  --color-background: var(--vt-c-black);
-  --color-background-soft: var(--vt-c-black-soft);
-  --color-background-mute: var(--vt-c-black-mute);
-
-  --color-border: var(--vt-c-divider-dark-2);
-  --color-border-hover: var(--vt-c-divider-dark-1);
-
-  --color-heading: var(--vt-c-text-dark-1);
-  --color-text: var(--vt-c-text-dark-2);
-  --color-text-hover: var(--vt-c-text-dark-1);
-
-  --color-primary: var(--color-kblue-600);
-  --color-primary-hover: var(--color-kblue-400);
-
-  --color-secondary: var(--color-kblue-300);
+  --color-primary: var(--color-kblue-200);
+  --color-primary-hover: var(--color-kblue-50);
+  --color-secondary: var(--color-kblue-500);
   --color-secondary-hover: var(--color-kblue-400);
-
-  --color-tertiary: var(--color-kblue-200);
-  --color-tertiary-hover: var(--color-kblue-300);
-
+  --color-tertiary: var(--color-kblue-600);
+  --color-tertiary-hover: var(--color-kblue-500);
   --color-info: var(--color-kblue-400);
   --color-info-hover: var(--color-kblue-300);
-
   --color-accent: var(--color-kblue-50);
   --color-accent-hover: var(--color-kblue-200);
 
-  --color-text-primary: var(--color-kblue-800);
-  --color-text-secondary: var(--color-kblue-700);
+  --color-text-primary: var(--color-kblue-700);
+  --color-text-secondary: var(--color-text);
 
   --section-gap: 160px;
+
+  /* surfaces used by cards, tables and bands (overridden by the light theme) */
+  --surface-card: oklch(32.173% 0.06847 235.23 / 0.35);
+  --surface-sunken: oklch(16.559% 0.03187 226.68 / 0.6);
+  --surface-band: oklch(16.559% 0.03187 226.68 / 0.45);
+  --surface-head: oklch(16.559% 0.03187 226.68 / 0.4);
+  --surface-panel: oklch(32.173% 0.06847 235.23 / 0.55);
+  --surface-overlay: oklch(16.559% 0.03187 226.68 / 0.85);
+  --surface-hover: oklch(100% 0 0 / 0.03);
+  --bone-base: oklch(100% 0 0 / 0.09);
+  --bone-shine: oklch(100% 0 0 / 0.22);
+
+  /* grid of the process graph canvas */
+  --graph-grid: oklch(100% 0 0 / 0.04);
+
+  /* status colors (StatusBadge) */
+  --status-ok-fg: oklch(85% 0.13 160);
+  --status-ok-bg: oklch(85% 0.13 160 / 0.12);
+  --status-waiting-fg: oklch(85% 0.13 85);
+  --status-waiting-bg: oklch(85% 0.13 85 / 0.12);
+  --status-failed-fg: oklch(75% 0.15 25);
+  --status-failed-bg: oklch(75% 0.15 25 / 0.12);
+}
+
+/* Light theme: <html data-theme="light"> (see composables/useTheme.ts) */
+:root[data-theme='light'] {
+  --color-background-hard: oklch(95.5% 0.012 235);
+  --color-background: oklch(98.5% 0.005 235);
+  --color-background-soft: oklch(94% 0.016 235);
+  --color-background-mute: oklch(90% 0.022 235);
+
+  --color-border: oklch(46% 0.1 237 / 0.16);
+  --color-border-hover: oklch(46% 0.1 237 / 0.32);
+
+  --color-heading: oklch(22% 0.045 235);
+  --color-text: oklch(32% 0.035 235);
+  --color-text-hover: oklch(15% 0.03 235);
+  --color-muted: oklch(50% 0.03 235);
+
+  /* accent text needs a darker blue on a light background */
+  --color-kblue-50: oklch(46.023% 0.10089 237.26);
+  --color-kblue-100: oklch(50% 0.11 237);
+
+  --surface-card: oklch(100% 0 0);
+  --surface-sunken: oklch(95.5% 0.012 235);
+  --surface-band: oklch(94.5% 0.018 235);
+  --surface-head: oklch(96.5% 0.01 235);
+  --surface-panel: oklch(100% 0 0 / 0.85);
+  --surface-overlay: oklch(99% 0.004 235 / 0.92);
+  --surface-hover: oklch(46% 0.1 237 / 0.05);
+  --bone-base: oklch(46% 0.1 237 / 0.11);
+  --bone-shine: oklch(46% 0.1 237 / 0.24);
+
+  --graph-grid: oklch(46% 0.1 237 / 0.07);
+
+  --status-ok-fg: oklch(45% 0.12 160);
+  --status-ok-bg: oklch(60% 0.13 160 / 0.14);
+  --status-waiting-fg: oklch(48% 0.11 70);
+  --status-waiting-bg: oklch(75% 0.14 80 / 0.2);
+  --status-failed-fg: oklch(50% 0.17 25);
+  --status-failed-bg: oklch(65% 0.17 25 / 0.14);
 }
 
 @theme {
@@ -61,44 +104,95 @@
   --color-kblue-500: oklch(46.023% 0.10089 237.26);
   --color-kblue-600: oklch(32.173% 0.06847 235.23);
   --color-kblue-700: oklch(16.559% 0.03187 226.68);
-  --color-kblue-800: oklch(0% 0 none);
+  --color-kblue-800: oklch(10% 0 none);
   --color-kblue-900: oklch(0% 0 none);
   --color-kblue-950: oklch(0% 0 none);
   --color-kblue: var(--color-kblue-500);
   --color-kblue-hover: var(--color-kblue-100);
 
-  --font-weight-bold: 1000;
-
   --color-background-hard: var(--color-background-hard);
-  --color-background: var(--vt-c-black);
-  --color-background-soft: var(--vt-c-black-soft);
-  --color-background-mute: var(--vt-c-black-mute);
-
-  --color-border: var(--vt-c-divider-dark-2);
-  --color-border-hover: var(--vt-c-divider-dark-1);
-
-  --color-heading: var(--vt-c-text-dark-1);
-  --color-text: var(--vt-c-text-dark-2);
-  --color-text-hover: var(--vt-c-text-dark-1);
-
+  --color-background: var(--color-background);
+  --color-background-soft: var(--color-background-soft);
+  --color-background-mute: var(--color-background-mute);
+  --color-border: var(--color-border);
+  --color-border-hover: var(--color-border-hover);
+  --color-heading: var(--color-heading);
+  --color-text: var(--color-text);
+  --color-text-hover: var(--color-text-hover);
+  --color-muted: var(--color-muted);
   --color-primary: var(--color-primary);
   --color-secondary: var(--color-secondary);
   --color-accent: var(--color-accent);
+
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 }
 
+@layer base {
 #app {
-  max-width: 1280px;
-  margin: 0 auto;
+  /* full width: pages center their own content (PageView main), the footer spans the page */
   font-weight: normal;
 }
 
 a {
   color: var(--color-accent);
-  font-weight: 650;
+  font-weight: 600;
+  transition: color 0.15s;
 }
 
 a:hover {
   color: var(--color-text);
+}
+
+button {
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, box-shadow 0.15s;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+h1, h2, h3 {
+  color: var(--color-heading);
+  letter-spacing: -0.02em;
+}
+
+table thead th {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-muted);
+  font-weight: 600;
+}
+
+table tbody tr {
+  border-color: var(--color-border);
+  transition: background-color 0.15s;
+}
+
+table tbody tr:hover {
+  background: var(--surface-hover);
+}
+}
+
+@layer components {
+/* Vitrine (vt-*) design tokens mapped onto the Kunai palette: add class="vt-kunai" */
+.vt-kunai {
+  --vt-surface: var(--color-background-soft);
+  --vt-surface-sunken: var(--color-background-hard);
+  --vt-surface-raised: var(--color-background-mute);
+  --vt-border: var(--color-border);
+  --vt-border-strong: var(--color-border-hover);
+  --vt-fg: var(--color-text);
+  --vt-fg-muted: var(--color-muted);
+  --vt-accent: var(--color-kblue-200);
+  --vt-accent-fg: var(--color-kblue-50);
+  --vt-accent-soft: oklch(72.562% 0.16139 238.43 / 0.12);
+  --vt-line-highlight: oklch(72.562% 0.16139 238.43 / 0.1);
+  --vt-syntax-attr: var(--color-kblue-50);
+  --vt-syntax-function: var(--color-kblue-100);
+  --vt-font-mono: var(--font-mono);
 }
 
 .icon {
@@ -107,7 +201,13 @@ a:hover {
 
 .btn-primary {
   background-color: var(--color-primary);
-  color: var(--color-text);
+  color: var(--color-text-primary);
+  font-weight: 600;
+  box-shadow: 0 0 0 0 transparent;
+}
+
+.btn-primary:hover {
+  box-shadow: 0 0 24px -4px var(--color-primary);
 }
 
 .btn-primary:hover {
@@ -116,7 +216,8 @@ a:hover {
 
 .btn-secondary {
   background-color: var(--color-secondary);
-  color: var(--color-text-primary);
+  /* always light text: the button stays dark blue in both themes */
+  color: oklch(98% 0.01 235);
 }
 
 .btn-secondary:hover {
@@ -139,4 +240,11 @@ a:hover {
 
 .btn-info:hover {
   background-color: var(--color-info-hover);
+}
+
+.card {
+  background: var(--color-background-soft);
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+}
 }
