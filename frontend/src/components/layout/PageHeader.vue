@@ -18,7 +18,7 @@ defineProps<{
       </div>
 
       <div class="min-w-0 flex-1">
-        <h1 class="text-4xl leading-tight font-black sm:text-5xl">{{ title }}</h1>
+        <h1 class="text-4xl leading-tight font-black break-words [overflow-wrap:anywhere] sm:text-5xl">{{ title }}</h1>
         <p v-if="description" class="mt-3 max-w-2xl text-lg leading-relaxed text-muted">
           {{ description }}
         </p>

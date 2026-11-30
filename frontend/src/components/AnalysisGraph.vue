@@ -243,7 +243,7 @@ watch(() => props.svgUrl, fetchSvg)
 <style>
 /* Dark theme: nodes keep Graphviz's own colors. Only the black parts of the
    edges (lines, arrowheads, labels) would vanish on the dark canvas, so only
-   those are lightened; colored edges (blue, green, purple) are untouched.
+   those are lightened, and dark blue / purple edges get lighter tones.
    Global block: the SVG is injected with v-html, outside Vue's scope. */
 [data-theme='dark'] .graph-frame g.edge [stroke='black'] {
   stroke: #c9d8e4;
@@ -254,5 +254,17 @@ watch(() => props.svgUrl, fetchSvg)
 [data-theme='dark'] .graph-frame g.edge text:not([fill]),
 [data-theme='dark'] .graph-frame g.edge text[fill='black'] {
   fill: #e3eef6;
+}
+[data-theme='dark'] .graph-frame g.edge [stroke='blue'] {
+  stroke: #7cb8ff;
+}
+[data-theme='dark'] .graph-frame g.edge [fill='blue'] {
+  fill: #7cb8ff;
+}
+[data-theme='dark'] .graph-frame g.edge [stroke='purple'] {
+  stroke: #d29bff;
+}
+[data-theme='dark'] .graph-frame g.edge [fill='purple'] {
+  fill: #d29bff;
 }
 </style>

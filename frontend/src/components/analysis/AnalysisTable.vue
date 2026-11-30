@@ -23,7 +23,7 @@ function open(analysis: Analysis) {
 
 <template>
   <div class="table-wrap">
-    <table class="w-full">
+    <table class="w-full table-fixed">
       <thead>
         <tr>
           <th class="w-40">Status</th>
@@ -47,11 +47,11 @@ function open(analysis: Analysis) {
           <td>
             <div class="flex items-center gap-3">
               <FontAwesomeIcon :icon="faFileCode" class="shrink-0 text-muted" />
-              <span class="font-semibold break-all text-heading">
+              <span class="min-w-0 font-semibold break-all text-heading">
                 {{ analysis.submission_name || 'unnamed sample' }}
               </span>
             </div>
-            <dl class="mt-3 grid grid-cols-[auto_auto_1fr] items-center gap-x-2 gap-y-1.5 pl-7">
+            <dl class="mt-3 grid grid-cols-[auto_minmax(0,max-content)_1fr] items-center gap-x-2 gap-y-1.5 pl-7">
               <dt class="hash-label">ANALYSIS</dt>
               <dd class="font-mono text-xs break-all text-muted">{{ analysis.uuid }}</dd>
               <dd><CopyButton :value="analysis.uuid" label="analysis UUID" /></dd>
