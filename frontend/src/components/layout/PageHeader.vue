@@ -12,13 +12,13 @@ defineProps<{
 <template>
   <!-- full-width band, escaping the centered page container -->
   <header class="page-band">
-    <div class="relative mx-auto flex max-w-7xl flex-col gap-10 px-8 py-16 md:flex-row md:items-center">
+    <div class="relative mx-auto flex max-w-7xl flex-col gap-6 px-4 py-10 sm:gap-10 sm:px-8 sm:py-16 md:flex-row md:items-center">
       <div class="icon-ring">
         <FontAwesomeIcon :icon="icon" class="text-2xl text-kblue-50" />
       </div>
 
       <div class="min-w-0 flex-1">
-        <h1 class="text-4xl leading-tight font-black break-words [overflow-wrap:anywhere] sm:text-5xl">{{ title }}</h1>
+        <h1 class="text-3xl leading-tight sm:text-4xl font-black break-words [overflow-wrap:anywhere] md:text-5xl">{{ title }}</h1>
         <p v-if="description" class="mt-3 max-w-2xl text-lg leading-relaxed text-muted">
           {{ description }}
         </p>

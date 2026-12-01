@@ -1,10 +1,10 @@
 <script lang="ts" setup>
-import { ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { config } from '@/config.ts'
 import { ROUTE_NAMES } from '@/router'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-import { faMagnifyingGlass, faMoon, faSun, faXmark } from '@fortawesome/free-solid-svg-icons'
+import { faBars, faMagnifyingGlass, faMoon, faSun, faXmark } from '@fortawesome/free-solid-svg-icons'
 import { faGithub } from '@fortawesome/free-brands-svg-icons'
 import IconKunai from './icons/IconKunai.vue'
 import { useTheme } from '@/composables/useTheme'
@@ -12,6 +12,11 @@ import { useTheme } from '@/composables/useTheme'
 const search = ref('')
 const router = useRouter()
 const { theme, toggle: toggleTheme } = useTheme()
+
+// phone menu, closed on every navigation
+const menuOpen = ref(false)
+const route = useRoute()
+watch(() => route.fullPath, () => (menuOpen.value = false))
 
 function clearSearch() {
   search.value = ''
@@ -29,10 +34,10 @@ function handleEnter() {
   <nav
     class="fixed top-0 left-0 z-50 h-20 w-screen border-b border-border bg-background-hard/70 backdrop-blur-md"
   >
-    <div class="mx-auto flex h-full max-w-7xl items-center gap-10 px-8">
+    <div class="mx-auto flex h-full max-w-7xl items-center gap-4 px-4 sm:px-8 md:gap-10">
       <router-link to="/" class="flex h-10 items-center gap-3 text-heading hover:text-heading">
         <IconKunai class="h-full" />
-        <span class="text-base font-black tracking-tight">Kunai Sandbox</span>
+        <span class="hidden text-base font-black tracking-tight min-[380px]:inline">Kunai Sandbox</span>
       </router-link>
 
       <div class="hidden items-center gap-8 md:flex">
@@ -90,12 +95,40 @@ function handleEnter() {
         <a :href="config.sandboxUILink" class="nav-icon" aria-label="Source on GitHub">
           <FontAwesomeIcon :icon="faGithub" class="text-xl" />
         </a>
+        <button
+          type="button"
+          class="nav-icon md:hidden"
+          :aria-expanded="menuOpen"
+          aria-controls="mobile-menu"
+          :aria-label="menuOpen ? 'Close menu' : 'Open menu'"
+          @click="menuOpen = !menuOpen"
+        >
+          <FontAwesomeIcon :icon="menuOpen ? faXmark : faBars" class="text-lg" />
+        </button>
       </div>
+    </div>
+
+    <div
+      v-if="menuOpen"
+      id="mobile-menu"
+      class="flex flex-col border-b border-border bg-background-hard px-4 py-3 md:hidden"
+    >
+      <router-link :to="{ name: ROUTE_NAMES.ANALYSIS_LIST }" class="mobile-link">Analyses</router-link>
+      <router-link :to="{ name: ROUTE_NAMES.SWAGGER_UI }" class="mobile-link">API</router-link>
+      <router-link to="/about" class="mobile-link">About</router-link>
     </div>
   </nav>
 </template>
 
 <style scoped>
+.mobile-link {
+  padding: 0.85rem 0.5rem;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+.mobile-link.router-link-active {
+  color: var(--color-heading);
+}
 .nav-link {
   font-size: 0.9375rem;
   font-weight: 600;

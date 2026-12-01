@@ -7,7 +7,7 @@ import ScrollTopButton from '@/components/layout/ScrollTopButton.vue'
 <template>
   <NavBar />
 
-  <main class="mx-auto min-h-[calc(100vh-5rem)] max-w-7xl px-8 pt-20">
+  <main class="mx-auto min-h-[calc(100vh-5rem)] max-w-7xl px-4 pt-20 sm:px-8">
     <slot name="content"></slot>
   </main>
 
