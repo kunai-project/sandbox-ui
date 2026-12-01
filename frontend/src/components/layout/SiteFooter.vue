@@ -25,7 +25,7 @@ const year = new Date().getFullYear()
 
 <template>
   <footer class="mt-16 w-full border-t border-border bg-background-hard/60">
-    <div class="grid w-full gap-10 px-10 py-10 md:grid-cols-[2fr_1fr_1fr] lg:px-16">
+    <div class="grid w-full gap-10 px-4 py-10 sm:px-10 md:grid-cols-[2fr_1fr_1fr] lg:px-16">
       <!-- Brand -->
       <div>
         <router-link to="/" class="flex items-center gap-3 text-heading hover:text-heading">
@@ -74,7 +74,7 @@ const year = new Date().getFullYear()
 
     <div class="border-t border-border">
       <div
-        class="flex w-full flex-col gap-4 px-10 py-4 text-xs text-muted sm:flex-row sm:items-center sm:justify-between lg:px-16"
+        class="flex w-full flex-col gap-4 px-4 py-4 sm:px-10 text-xs text-muted sm:flex-row sm:items-center sm:justify-between lg:px-16"
       >
         <span>
           © {{ year }} Kunai Sandbox UI · MIT License · Traces powered by

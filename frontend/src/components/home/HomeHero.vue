@@ -23,7 +23,7 @@ const brand = 'Kunai Sandbox'.split('')
             >{{ letter === ' ' ? '\u00a0' : letter }}</span
           >
         </p>
-        <h1 class="mt-8 text-5xl leading-[1.1] font-black sm:text-6xl">
+        <h1 class="mt-8 text-4xl leading-[1.1] font-black sm:text-6xl">
           Run it. <span class="text-kblue-50">Trace it.</span>
         </h1>
         <p class="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-muted">

@@ -231,7 +231,7 @@ onBeforeUnmount(() => {
             </SectionHeading>
             <div v-show="showGraph" class="flex justify-center">
               <AnalysisGraph
-                class="flex aspect-[3/2] w-full"
+                class="flex aspect-[3/4] w-full sm:aspect-[3/2]"
                 :svgUrl="apiUrl(api.endpoints.analysisGraph, { uuid: props.uuid })"
               />
             </div>

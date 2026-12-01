@@ -41,10 +41,10 @@ function open(analysis: Analysis) {
           @click="open(analysis)"
           @keyup.enter="open(analysis)"
         >
-          <td>
+          <td class="cell-status">
             <StatusBadge :status="analysis.status" />
           </td>
-          <td>
+          <td class="cell-sample">
             <div class="flex items-center gap-3">
               <FontAwesomeIcon :icon="faFileCode" class="shrink-0 text-muted" />
               <span class="min-w-0 font-semibold break-all text-heading">
@@ -62,10 +62,10 @@ function open(analysis: Analysis) {
               </template>
             </dl>
           </td>
-          <td class="text-right text-sm text-muted" :title="formatDate(analysis.date)">
+          <td class="cell-date text-right text-sm text-muted" :title="formatDate(analysis.date)">
             {{ timeAgo(analysis.date) }}
           </td>
-          <td class="text-right">
+          <td class="cell-open text-right">
             <FontAwesomeIcon :icon="faChevronRight" class="chevron" />
           </td>
         </tr>
@@ -120,5 +120,50 @@ td {
 .row:hover .chevron {
   color: var(--color-kblue-50);
   transform: translateX(3px);
+}
+
+/* phone: each row becomes a card (status + date on top, sample below) */
+@media (max-width: 767px) {
+  table,
+  tbody {
+    display: block;
+  }
+  thead {
+    display: none;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'status date'
+      'sample sample';
+    gap: 0.75rem;
+    padding: 1rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .row:last-child {
+    border-bottom: 0;
+  }
+  .row td {
+    padding: 0;
+    border: 0;
+  }
+  .cell-status {
+    grid-area: status;
+  }
+  .cell-date {
+    grid-area: date;
+    align-self: center;
+  }
+  .cell-sample {
+    grid-area: sample;
+    min-width: 0;
+  }
+  .cell-sample dl {
+    padding-left: 0;
+  }
+  .cell-open {
+    display: none;
+  }
 }
 </style>
