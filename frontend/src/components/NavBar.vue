@@ -74,7 +74,7 @@ function handleEnter() {
           </button>
         </div>
         <!-- small screens: the field is hidden, link to the analyses page instead -->
-        <span class="lg:hidden">
+        <span class="hidden md:inline lg:hidden">
           <router-link
             :to="{ name: ROUTE_NAMES.ANALYSIS_LIST }"
             class="nav-icon"
@@ -85,19 +85,19 @@ function handleEnter() {
         </span>
         <button
           type="button"
-          class="nav-icon"
+          class="nav-icon desktop-only"
           :aria-label="theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'"
           :title="theme === 'dark' ? 'Light theme' : 'Dark theme'"
           @click="toggleTheme"
         >
           <FontAwesomeIcon :icon="theme === 'dark' ? faSun : faMoon" class="text-lg" />
         </button>
-        <a :href="config.sandboxUILink" class="nav-icon" aria-label="Source on GitHub">
+        <a :href="config.sandboxUILink" class="nav-icon desktop-only" aria-label="Source on GitHub">
           <FontAwesomeIcon :icon="faGithub" class="text-xl" />
         </a>
         <button
           type="button"
-          class="nav-icon md:hidden"
+          class="nav-icon phone-only"
           :aria-expanded="menuOpen"
           aria-controls="mobile-menu"
           :aria-label="menuOpen ? 'Close menu' : 'Open menu'"
@@ -116,6 +116,31 @@ function handleEnter() {
       <router-link :to="{ name: ROUTE_NAMES.ANALYSIS_LIST }" class="mobile-link">Analyses</router-link>
       <router-link :to="{ name: ROUTE_NAMES.SWAGGER_UI }" class="mobile-link">API</router-link>
       <router-link to="/about" class="mobile-link">About</router-link>
+
+      <div class="relative my-3 flex h-11 items-center">
+        <FontAwesomeIcon
+          :icon="faMagnifyingGlass"
+          class="pointer-events-none absolute left-3.5 text-sm text-muted"
+        />
+        <input
+          v-model="search"
+          @keyup.enter="handleEnter"
+          type="search"
+          aria-label="Search analyses by hash or file name"
+          placeholder="Search by hash or file name…"
+          class="h-full w-full rounded-full border border-border bg-background-soft pr-4 pl-9 font-mono text-sm placeholder:font-sans placeholder:text-muted focus:border-kblue-200 focus:outline-none"
+        />
+      </div>
+
+      <div class="flex items-center gap-2 border-t border-border pt-3">
+        <button type="button" class="mobile-action" @click="toggleTheme">
+          <FontAwesomeIcon :icon="theme === 'dark' ? faSun : faMoon" />
+          {{ theme === 'dark' ? 'Light theme' : 'Dark theme' }}
+        </button>
+        <a :href="config.sandboxUILink" class="mobile-action">
+          <FontAwesomeIcon :icon="faGithub" /> GitHub
+        </a>
+      </div>
     </div>
   </nav>
 </template>
@@ -125,6 +150,30 @@ function handleEnter() {
   padding: 0.85rem 0.5rem;
   font-weight: 600;
   color: var(--color-muted);
+}
+/* theme and GitHub move into the phone menu */
+@media (max-width: 767px) {
+  .nav-icon.desktop-only {
+    display: none;
+  }
+}
+@media (min-width: 768px) {
+  .nav-icon.phone-only {
+    display: none;
+  }
+}
+.mobile-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.6rem;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+.mobile-action:hover {
+  color: var(--color-heading);
+  background: var(--color-background-soft);
 }
 .mobile-link.router-link-active {
   color: var(--color-heading);
