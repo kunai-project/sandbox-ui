@@ -5,14 +5,17 @@ use nix::{
     sys::signal::{self, Signal},
     unistd::Pid,
 };
-use pure_magic::MagicDb;
+use pure_magic::{
+    FILE_BYTES_MAX,
+    readers::{DataRead, LazyCache},
+};
 use sea_orm::*;
 use serde::{Deserialize, Deserializer, Serialize, Serializer, de};
 use sha1::Sha1;
 use sha2::{Sha256, Sha512};
+use std::io::{self, Read};
 use std::{
     collections::HashMap,
-    io::{self, Read, Seek},
     net::IpAddr,
     path::PathBuf,
     process::Command,
@@ -136,6 +139,8 @@ pub struct Metadata {
     pub(crate) size: u64,
 }
 
+const MAGIC_WARM_CACHE_SIZE: u64 = 100 << 20;
+
 impl Metadata {
     fn from_reader<R: io::Read + io::Seek>(reader: R) -> io::Result<Self> {
         let mut md5 = Md5::new();
@@ -144,14 +149,13 @@ impl Metadata {
         let mut sha512 = Sha512::new();
         let mut size = 0u64;
 
-        let mut cache = MagicDb::optimal_lazy_cache(reader)?;
+        let mut cache = LazyCache::from_read_seek(reader)?
+            .with_hot_cache(2 * FILE_BYTES_MAX)?
+            .with_warm_cache(MAGIC_WARM_CACHE_SIZE);
 
         let db = magic_db::global().map_err(io::Error::other)?;
-        let magic = db
-            .first_magic_with_lazy_cache(&mut cache, None)
-            .ok()
-            .map(|m| m.message());
-        let _ = cache.seek(io::SeekFrom::Start(0))?;
+        let magic = db.first_magic(&mut cache, None).ok().map(|m| m.message());
+        cache.seek(io::SeekFrom::Start(0))?;
 
         let mut buf = [0; 4096];
 
@@ -601,14 +605,13 @@ impl Analyzer {
                     })
                 {
                     let mut status = AnalysisStatus::terminated;
-                    if let Some(handle) = ra.handle.take() {
-                        if let Ok(Err(err)) = handle
+                    if let Some(handle) = ra.handle.take()
+                        && let Ok(Err(err)) = handle
                             .await
                             .inspect_err(|_| error!("analysis={u} failed to join analyzer thread"))
-                        {
-                            error!("sandbox analysis={u} failed: {err}");
-                            status = AnalysisStatus::failed
-                        }
+                    {
+                        error!("sandbox analysis={u} failed: {err}");
+                        status = AnalysisStatus::failed
                     }
 
                     info!("analysis={u} finished with status: {}", status);

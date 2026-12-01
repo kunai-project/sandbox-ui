@@ -143,10 +143,10 @@ impl<'r> FromRequest<'r> for ClientIp {
         if let Some(forwarded_for) = forwarded_for {
             // The X-Forwarded-For header can contain multiple IPs, separated by commas.
             // The first IP is the original client IP.
-            if let Some(ip) = forwarded_for.split(',').next() {
-                if let Ok(ip) = ip.trim().parse::<IpAddr>() {
-                    return Outcome::Success(ClientIp(ip));
-                }
+            if let Some(ip) = forwarded_for.split(',').next()
+                && let Ok(ip) = ip.trim().parse::<IpAddr>()
+            {
+                return Outcome::Success(ClientIp(ip));
             }
         }
 
